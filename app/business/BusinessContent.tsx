@@ -1,22 +1,112 @@
 "use client";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import GridPattern from "@/components/ui/GridPattern";
 import ComingSoonBadge from "@/components/ui/ComingSoonBadge";
-import BusinessWalletOverview from "@/components/widgets/business/BusinessWalletOverview";
-import BulkPayoutBuilder from "@/components/widgets/business/BulkPayoutBuilder";
-import ApprovalsQueue from "@/components/widgets/business/ApprovalsQueue";
-import TeamRoles from "@/components/widgets/business/TeamRoles";
-import CollectPayments from "@/components/widgets/business/CollectPayments";
-import ApiKeysPanel from "@/components/widgets/business/ApiKeysPanel";
 import BookADemo from "@/components/business/BookADemo";
-import { features } from "@/lib/features";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const fadeUp = {
   hidden:  { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: EASE } },
 };
+
+const PAYOUT_ROWS = [
+  { initials: "AO", color: "#006C44", bg: "rgba(0,210,133,0.12)", name: "Adaeze Okafor",     acc: "•••• 4521", bank: "Zenith Bank",  amount: "₦250,000" },
+  { initials: "CN", color: "#6366F1", bg: "rgba(99,102,241,0.1)", name: "Chukwuemeka N.",    acc: "•••• 8832", bank: "GTBank",       amount: "₦180,000" },
+  { initials: "FA", color: "#F97316", bg: "rgba(249,115,22,0.1)", name: "Folake Adeyemi",    acc: "•••• 2290", bank: "Access Bank",  amount: "₦320,000" },
+  { initials: "OA", color: "#EF4444", bg: "rgba(239,68,68,0.08)", name: "Olumide Adesanya",  acc: "•••• 7715", bank: "First Bank",   amount: "₦140,000" },
+];
+
+const TEAM_MEMBERS = [
+  { initials: "AO", color: "#006C44", bg: "rgba(0,210,133,0.12)", name: "Adaeze Okafor",    role: "Admin",   roleBg: "rgba(0,210,133,0.1)",   roleColor: "#006C44",  roleBorder: "rgba(0,210,133,0.2)"  },
+  { initials: "CN", color: "#6366F1", bg: "rgba(99,102,241,0.1)", name: "Chukwuemeka N.",   role: "Finance", roleBg: "rgba(99,102,241,0.08)", roleColor: "#6366F1",  roleBorder: "rgba(99,102,241,0.18)" },
+  { initials: "FA", color: "#F97316", bg: "rgba(249,115,22,0.1)", name: "Folake Adeyemi",   role: "Viewer",  roleBg: "rgba(0,0,0,0.04)",     roleColor: "#6B7280",  roleBorder: "rgba(0,0,0,0.1)"       },
+  { initials: "OA", color: "#EF4444", bg: "rgba(239,68,68,0.08)", name: "Olumide Adesanya", role: "Finance", roleBg: "rgba(99,102,241,0.08)", roleColor: "#6366F1",  roleBorder: "rgba(99,102,241,0.18)" },
+];
+
+function PayoutMockup() {
+  return (
+    <div className="bg-white border border-grey-mid rounded-2xl overflow-hidden" style={{ boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
+      <div className="px-5 py-3.5 border-b border-grey-mid bg-grey-light flex justify-between items-center">
+        <span className="text-sm font-semibold text-navy">Bulk payout · 4 recipients</span>
+        <span className="bg-navy text-white text-xs px-3 py-1 rounded-lg font-medium">Review</span>
+      </div>
+      <div className="px-5 py-2 grid grid-cols-3 text-[10px] font-semibold text-grey-text uppercase tracking-widest border-b border-grey-mid">
+        <span>Recipient</span><span>Bank</span><span className="text-right">Amount</span>
+      </div>
+      {PAYOUT_ROWS.map((r, i) => (
+        <div key={r.name} className={`px-5 py-3 grid grid-cols-3 items-center ${i < PAYOUT_ROWS.length - 1 ? "border-b border-grey-mid" : ""}`}>
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0" style={{ background: r.bg, color: r.color }}>{r.initials}</div>
+            <div>
+              <p className="text-xs font-semibold text-navy truncate max-w-[100px]">{r.name}</p>
+              <p className="text-[10px] text-grey-text">{r.acc}</p>
+            </div>
+          </div>
+          <span className="text-xs text-grey-text">{r.bank}</span>
+          <span className="text-xs font-bold text-navy text-right">{r.amount}</span>
+        </div>
+      ))}
+      <div className="px-5 py-3.5 border-t border-grey-mid flex justify-between items-center bg-grey-light/50">
+        <div>
+          <p className="text-xs text-grey-text">Total · 4 recipients</p>
+          <p className="text-sm font-bold text-navy">₦890,000</p>
+        </div>
+        <span className="bg-green-brand text-navy text-xs font-bold px-4 py-2 rounded-xl">Submit batch</span>
+      </div>
+    </div>
+  );
+}
+
+function ApprovalsMockup() {
+  return (
+    <div className="grid sm:grid-cols-2 gap-5">
+      <div className="bg-white border border-grey-mid rounded-2xl overflow-hidden" style={{ boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
+        <div className="px-5 py-3.5 border-b border-grey-mid bg-grey-light flex justify-between items-center">
+          <span className="text-sm font-semibold text-navy">Pending approvals</span>
+          <span className="text-xs bg-red-50 text-red-500 border border-red-100 px-2 py-0.5 rounded-full font-medium">2 pending</span>
+        </div>
+        {[
+          { initials: "AO", color: "#006C44", bg: "rgba(0,210,133,0.12)", name: "Adaeze Okafor",    desc: "Send ₦250,000 to Zenith Bank", time: "10 min ago" },
+          { initials: "CN", color: "#6366F1", bg: "rgba(99,102,241,0.1)", name: "Chukwuemeka N.",   desc: "Pay ₦45,000 MTN Airtime",      time: "2 hrs ago"  },
+        ].map((item, i) => (
+          <div key={item.name} className={`px-5 py-4 ${i === 0 ? "border-b border-grey-mid" : ""}`}>
+            <div className="flex items-start gap-2.5 mb-3">
+              <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5" style={{ background: item.bg, color: item.color }}>{item.initials}</div>
+              <div>
+                <p className="text-xs font-semibold text-navy">{item.name}</p>
+                <p className="text-xs text-grey-text">{item.desc}</p>
+                <p className="text-[10px] text-grey-text/60 mt-0.5">{item.time}</p>
+              </div>
+            </div>
+            <div className="flex gap-2">
+              <span className="flex-1 text-center bg-green-brand text-navy text-xs font-semibold py-1.5 rounded-lg">Approve</span>
+              <span className="flex-1 text-center border border-grey-mid text-grey-text text-xs font-medium py-1.5 rounded-lg">Decline</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="bg-white border border-grey-mid rounded-2xl overflow-hidden" style={{ boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
+        <div className="px-5 py-3.5 border-b border-grey-mid bg-grey-light">
+          <span className="text-sm font-semibold text-navy">Team members</span>
+        </div>
+        {TEAM_MEMBERS.map((m, i) => (
+          <div key={m.name} className={`px-5 py-3 flex items-center justify-between ${i < TEAM_MEMBERS.length - 1 ? "border-b border-grey-mid" : ""}`}>
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0" style={{ background: m.bg, color: m.color }}>{m.initials}</div>
+              <p className="text-xs font-semibold text-navy">{m.name}</p>
+            </div>
+            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border" style={{ background: m.roleBg, color: m.roleColor, borderColor: m.roleBorder }}>{m.role}</span>
+          </div>
+        ))}
+        <div className="px-5 py-3 border-t border-dashed border-grey-mid">
+          <span className="text-xs text-grey-text">+ Invite team member</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 
 const LIVE_FEATURES = [
   { label: "Naira wallet",             desc: "A company naira balance funded directly from your bank account." },
@@ -26,6 +116,30 @@ const LIVE_FEATURES = [
   { label: "Transaction alerts",       desc: "Real-time in-app and email notifications for every movement." },
 ];
 
+function ApiMockup() {
+  return (
+    <div className="bg-[#0D1117] rounded-2xl overflow-hidden border border-white/8" style={{ boxShadow: "0 2px 20px rgba(0,0,0,0.3)" }}>
+      <div className="px-5 py-3 border-b border-white/8 flex items-center gap-2">
+        <span className="w-3 h-3 rounded-full bg-red-500/70" />
+        <span className="w-3 h-3 rounded-full bg-yellow-500/70" />
+        <span className="w-3 h-3 rounded-full bg-green-500/70" />
+        <span className="ml-auto text-xs text-white/25 font-mono">creohold-api</span>
+      </div>
+      <div className="px-5 py-5 font-mono text-xs space-y-1 leading-relaxed">
+        <p><span className="text-white/30">// Live API key</span></p>
+        <p><span className="text-green-400">const </span><span className="text-white/80">apiKey</span><span className="text-white/40"> = </span><span className="text-orange-300">&quot;creo_live_••••••••••••7f2a&quot;</span></p>
+        <p className="mt-3"><span className="text-green-400">const </span><span className="text-white/80">response</span><span className="text-white/40"> = await </span><span className="text-blue-300">fetch</span><span className="text-white/40">(</span></p>
+        <p><span className="text-orange-300">  &quot;https://api.creohold.com/v1/rates&quot;</span><span className="text-white/40">,</span></p>
+        <p><span className="text-white/40">  {"{"} method: </span><span className="text-orange-300">&quot;GET&quot;</span><span className="text-white/40">,</span></p>
+        <p><span className="text-white/40">    headers: {"{"} </span><span className="text-orange-300">&quot;Authorization&quot;</span><span className="text-white/40">: apiKey {"}"}</span></p>
+        <p><span className="text-white/40">  {"}"}</span></p>
+        <p><span className="text-white/40">)</span></p>
+        <p className="mt-3 text-green-400/70"><span className="text-white/30">{"// "}</span>{"{ BTC: 158432500, ETH: 7241000 }"}</p>
+      </div>
+    </div>
+  );
+}
+
 export default function BusinessContent() {
   return (
     <div data-theme="business">
@@ -34,25 +148,16 @@ export default function BusinessContent() {
       <section
         className="relative overflow-hidden pt-16 min-h-screen"
         style={{
-          background: `
-            radial-gradient(ellipse 60% 55% at 70% 30%, rgba(0,210,133,0.10), rgba(10,10,10,0) 60%),
-            linear-gradient(170deg, #161616 0%, #0a0a0a 100%)
-          `,
+          background: `radial-gradient(ellipse 60% 55% at 70% 30%, rgba(0,210,133,0.10), rgba(10,10,10,0) 60%),
+            linear-gradient(170deg, #161616 0%, #0a0a0a 100%)`,
         }}
       >
-        <GridPattern variant="dots" size={28} color="rgba(255,255,255,0.03)" />
-
         <div className="relative max-w-7xl mx-auto px-5 lg:px-8 py-16 md:py-24 grid lg:grid-cols-2 gap-12 items-center">
           <motion.div
             initial="hidden"
             animate="visible"
             variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
           >
-            {/* <motion.div variants={fadeUp}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-green-brand bg-green-brand/8 border border-green-brand/15 px-3 py-1.5 rounded-full mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-brand shrink-0 animate-pulse" />
-              Business accounts
-            </motion.div> */}
             <motion.h1 variants={fadeUp} className="text-4xl sm:text-5xl font-bold text-white leading-tight tracking-tight mb-6">
               A wallet built<br />for companies.
             </motion.h1>
@@ -62,31 +167,59 @@ export default function BusinessContent() {
             <motion.div variants={fadeUp} className="flex flex-wrap gap-3">
               <a
                 href="https://app.creohold.com/auth/signup"
-                className="inline-flex items-center gap-2 bg-green-brand hover:bg-green-muted text-[#0a0a0a] font-semibold px-6 py-3.5 rounded-xl transition-all duration-200 text-sm shadow-lg shadow-green-brand/20 hover:shadow-[0_4px_20px_rgba(0,210,133,0.4)]"
+                className="inline-flex items-center gap-2 bg-green-brand hover:bg-green-muted text-[#0a0a0a] font-semibold px-6 py-3.5 rounded-xl transition-colors text-sm"
               >
                 Open a business account
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                   <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
                 </svg>
               </a>
-              <Link href="#book-demo"
-                className="inline-flex items-center gap-2 border border-white/15 hover:border-white/30 text-white/70 hover:text-white font-medium px-6 py-3.5 rounded-xl transition-colors text-sm">
+              <Link href="#book-demo" className="inline-flex items-center gap-2 border border-white/15 hover:border-white/30 text-white/70 hover:text-white font-medium px-6 py-3.5 rounded-xl transition-colors text-sm">
                 Book a demo
               </Link>
             </motion.div>
           </motion.div>
 
+          {/* Unsplash photo + floating stats card */}
           <motion.div
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, ease: EASE, delay: 0.2 }}
             className="flex justify-center lg:justify-end"
           >
-            <div className="relative w-full max-w-sm">
-              <div className="absolute inset-0 bg-green-brand/[0.07] rounded-3xl blur-3xl scale-110" aria-hidden="true" />
-              <div className="relative z-10">
-                <BusinessWalletOverview />
+            <div className="relative">
+              <div className="hidden lg:block overflow-hidden rounded-3xl" style={{ width: 380, height: 420 }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/photos/business-hero.jpg"
+                  alt=""
+                  aria-hidden="true"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(10,10,10,0.6) 0%, transparent 50%)" }} />
               </div>
+              <motion.div
+                className="lg:absolute lg:-bottom-8 lg:-left-20 lg:z-10"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: EASE, delay: 0.8 }}
+              >
+                <div className="bg-[#111] border border-white/10 rounded-2xl px-5 py-4 w-72 shadow-2xl">
+                  <p className="text-xs text-white/35 mb-0.5">Company wallet</p>
+                  <p className="text-2xl font-bold text-white tabular-nums">₦2,840,000</p>
+                  <p className="text-xs text-green-brand mt-1">+₦1,500,000 this month</p>
+                  <div className="mt-3 pt-3 border-t border-white/8 grid grid-cols-2 gap-3">
+                    <div>
+                      <p className="text-[10px] text-white/35">BTC</p>
+                      <p className="text-sm font-semibold text-white">0.1842</p>
+                    </div>
+                    <div>
+                      <p className="text-[10px] text-white/35">Team</p>
+                      <p className="text-sm font-semibold text-white">12 members</p>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
             </div>
           </motion.div>
         </div>
@@ -110,10 +243,8 @@ export default function BusinessContent() {
                 <motion.div
                   key={f.label}
                   variants={fadeUp}
-                  whileHover={{ y: -4 }}
-                  transition={{ duration: 0.2 }}
-                  className="rounded-2xl p-5 border border-grey-mid bg-white cursor-default"
-                  style={{ boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}
+                  className="rounded-2xl p-5 border border-grey-mid bg-white"
+                  style={{ boxShadow: "0 4px 24px rgba(0,0,0,0.08)" }}
                 >
                   <p className="text-sm font-semibold text-navy mb-2">{f.label}</p>
                   <p className="text-xs text-grey-text leading-relaxed">{f.desc}</p>
@@ -125,7 +256,7 @@ export default function BusinessContent() {
       </section>
 
       {/* ── BULK PAYOUTS ───────────────────────────────────────────── */}
-      <section className="py-16" style={{ background: "#F4FAF7" }}>
+      <section className="py-16" style={{ background: "#F7F9FC" }}>
         <div className="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
           <motion.div
             initial="hidden"
@@ -138,76 +269,166 @@ export default function BusinessContent() {
               <ComingSoonBadge />
             </motion.div>
             <motion.h2 variants={fadeUp} className="text-3xl font-bold text-navy tracking-tight mb-5">
-              Pay hundreds of people without the spreadsheet.
+              Pay many recipients at once.
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-grey-text leading-relaxed mb-6">
+            <motion.p variants={fadeUp} className="text-grey-text leading-relaxed">
               Upload your recipients list, review each row for errors, and submit the whole batch for a single approval. The fee is shown before you commit.
             </motion.p>
-            <motion.div variants={fadeUp}>
-              <Link href="/business/solutions#bulk-payouts" className="inline-flex items-center gap-1 text-sm font-semibold text-green-deep hover:text-green-brand transition-colors">
-                Learn how bulk payouts work →
-              </Link>
-            </motion.div>
           </motion.div>
+
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.55, ease: EASE }}
           >
-            <BulkPayoutBuilder />
+            <PayoutMockup />
           </motion.div>
         </div>
       </section>
 
       {/* ── APPROVALS + TEAM ───────────────────────────────────────── */}
       <section className="py-16" style={{ background: "#FFFFFF" }}>
-        <div className="max-w-7xl mx-auto px-5 lg:px-8">
-          <div className="flex items-center gap-3 mb-2">
-            <p className="text-xs font-semibold text-green-deep uppercase tracking-widest">Team and approvals</p>
-            <ComingSoonBadge />
-          </div>
-          <h2 className="text-3xl font-bold text-navy tracking-tight mb-8">
-            Control who can move money.
-          </h2>
-          <div className="grid lg:grid-cols-2 gap-6">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.55, ease: EASE }}
-            >
-              <ApprovalsQueue />
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.55, ease: EASE, delay: 0.1 }}
-            >
-              <TeamRoles />
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── COLLECT PAYMENTS ───────────────────────────────────────── */}
-      <section className="py-16" style={{ background: "#F4FAF7" }}>
         <div className="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.55, ease: EASE }}
-          >
-            <CollectPayments />
-          </motion.div>
+          {/* Text — LEFT */}
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-80px" }}
             variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
-            className="lg:order-first"
+          >
+            <motion.div variants={fadeUp} className="flex items-center gap-3 mb-4">
+              <p className="text-xs font-semibold text-green-deep uppercase tracking-widest">Team and approvals</p>
+              <ComingSoonBadge />
+            </motion.div>
+            <motion.h2 variants={fadeUp} className="text-3xl font-bold text-navy tracking-tight mb-5">
+              Control who can move money.
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-grey-text leading-relaxed mb-6">
+              Assign admin, finance, and viewer roles to team members. Every outgoing payment requires approval from an authorised person before it goes through.
+            </motion.p>
+            <motion.div variants={fadeUp} className="space-y-3">
+              {[
+                { label: "Maker-checker flow", desc: "One team member initiates, another approves." },
+                { label: "Role-based access",  desc: "Viewers see balances. Finance approves. Admins manage everything." },
+                { label: "Full audit trail",    desc: "Every action is logged with a timestamp and actor." },
+              ].map(item => (
+                <div key={item.label} className="flex gap-3">
+                  <div className="mt-1 w-4 h-4 rounded-full bg-green-brand/15 border border-green-brand/25 flex items-center justify-center shrink-0">
+                    <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+                      <path d="M1.5 4l1.5 1.5L6.5 2" stroke="#00D285" strokeWidth="1.2" strokeLinecap="round"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-navy">{item.label}</p>
+                    <p className="text-xs text-grey-text mt-0.5">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+          </motion.div>
+
+          {/* Photo + floating approvals badge — RIGHT */}
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.7, ease: EASE }}
+            className="flex justify-center lg:justify-end"
+          >
+            <div className="relative w-full" style={{ maxWidth: 420 }}>
+              <div className="relative overflow-hidden rounded-3xl" style={{ height: 480 }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/photos/business-approvals.jpg"
+                  alt=""
+                  aria-hidden="true"
+                  className="w-full h-full object-cover object-center"
+                />
+                <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(3,27,44,0.72) 0%, transparent 50%)" }} />
+              </div>
+              {/* Floating approvals card at bottom */}
+              <div className="absolute bottom-5 left-5 right-5 z-10 bg-white/95 backdrop-blur-sm border border-grey-mid rounded-2xl p-4 shadow-xl">
+                <div className="flex justify-between items-center mb-3">
+                  <p className="text-sm font-semibold text-navy">Pending approvals</p>
+                  <span className="text-xs bg-red-50 text-red-500 border border-red-100 px-2 py-0.5 rounded-full font-medium">2 pending</span>
+                </div>
+                {[
+                  { initials: "AO", color: "#006C44", bg: "rgba(0,210,133,0.12)", name: "Adaeze Okafor",  desc: "Send ₦250,000 to Zenith Bank" },
+                  { initials: "CN", color: "#6366F1", bg: "rgba(99,102,241,0.1)", name: "Chukwuemeka N.", desc: "Pay ₦45,000 MTN Airtime" },
+                ].map((item, i) => (
+                  <div key={item.name} className={`flex items-center gap-3 py-2 ${i === 0 ? "border-b border-grey-mid" : ""}`}>
+                    <div className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0" style={{ background: item.bg, color: item.color }}>{item.initials}</div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-xs font-semibold text-navy truncate">{item.name}</p>
+                      <p className="text-[10px] text-grey-text truncate">{item.desc}</p>
+                    </div>
+                    <span className="text-[10px] bg-green-brand text-navy font-bold px-2.5 py-1 rounded-lg shrink-0">Approve</span>
+                  </div>
+                ))}
+              </div>
+              {/* Top badge */}
+              <div className="absolute top-5 right-5 z-10 bg-navy/90 backdrop-blur-sm border border-white/15 rounded-xl px-3 py-2">
+                <p className="text-[9px] font-semibold text-green-brand mb-0.5">Role assigned</p>
+                <p className="text-[10px] text-white/65">Finance · can approve up to ₦500k</p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── COLLECT PAYMENTS ───────────────────────────────────────── */}
+      <section className="py-16" style={{ background: "#F7F9FC" }}>
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+
+          {/* Photo + floating collect card — LEFT */}
+          <motion.div
+            initial={{ opacity: 0, x: -40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.7, ease: EASE }}
+            className="flex justify-center"
+          >
+            <div className="relative w-full" style={{ maxWidth: 420 }}>
+              <div className="relative overflow-hidden rounded-3xl" style={{ height: 480 }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/photos/business-collect.jpg"
+                  alt=""
+                  aria-hidden="true"
+                  className="w-full h-full object-cover object-center"
+                />
+                <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(3,27,44,0.72) 0%, transparent 50%)" }} />
+              </div>
+              {/* Floating payment link card at bottom */}
+              <div className="absolute bottom-5 left-5 right-5 z-10 bg-white/95 backdrop-blur-sm border border-grey-mid rounded-2xl p-4 shadow-xl">
+                <div className="flex justify-between items-start mb-3">
+                  <div>
+                    <p className="text-[10px] text-grey-text">Invoice amount</p>
+                    <p className="text-xl font-bold text-navy tabular-nums">₦350,000</p>
+                    <p className="text-[10px] text-grey-text mt-0.5">Web design project · Soft Themes Ltd</p>
+                  </div>
+                  <span className="text-xs bg-green-50 text-green-700 border border-green-200 px-2 py-0.5 rounded-full font-medium shrink-0">Link ready</span>
+                </div>
+                <div className="bg-grey-light border border-grey-mid rounded-xl px-3 py-2.5 flex justify-between items-center gap-2">
+                  <p className="text-xs font-medium text-navy truncate">pay.creohold.com/inv/8f2a1c</p>
+                  <span className="bg-navy text-white text-[10px] px-2.5 py-1 rounded-lg font-medium shrink-0">Copy</span>
+                </div>
+              </div>
+              {/* Top badge */}
+              <div className="absolute top-5 left-5 z-10 bg-navy/90 backdrop-blur-sm border border-white/15 rounded-xl px-3 py-2">
+                <p className="text-[9px] font-semibold text-green-brand mb-0.5">Payment received</p>
+                <p className="text-[10px] text-white/65">₦350,000 · Soft Themes Ltd</p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Text — RIGHT */}
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
           >
             <motion.div variants={fadeUp} className="flex items-center gap-3 mb-4">
               <p className="text-xs font-semibold text-green-deep uppercase tracking-widest">Collect payments</p>
@@ -219,10 +440,24 @@ export default function BusinessContent() {
             <motion.p variants={fadeUp} className="text-grey-text leading-relaxed mb-6">
               Generate a payment link or crypto deposit address for any invoice. Send it to your customer and get notified the moment funds arrive.
             </motion.p>
-            <motion.div variants={fadeUp}>
-              <Link href="/business/solutions#collect-payments" className="inline-flex items-center gap-1 text-sm font-semibold text-green-deep hover:text-green-brand transition-colors">
-                See how it works →
-              </Link>
+            <motion.div variants={fadeUp} className="space-y-3">
+              {[
+                { label: "Payment links", desc: "Share via WhatsApp, email or QR code." },
+                { label: "Crypto deposits", desc: "Accept BTC, ETH, USDT and USDC directly." },
+                { label: "Instant notifications", desc: "Know the moment a customer pays." },
+              ].map(item => (
+                <div key={item.label} className="flex gap-3">
+                  <div className="mt-1 w-4 h-4 rounded-full bg-green-brand/15 border border-green-brand/25 flex items-center justify-center shrink-0">
+                    <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+                      <path d="M1.5 4l1.5 1.5L6.5 2" stroke="#00D285" strokeWidth="1.2" strokeLinecap="round"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-navy">{item.label}</p>
+                    <p className="text-xs text-grey-text mt-0.5">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
             </motion.div>
           </motion.div>
         </div>
@@ -244,14 +479,9 @@ export default function BusinessContent() {
             <motion.h2 variants={fadeUp} className="text-3xl font-bold text-navy tracking-tight mb-5">
               Integrate our wallet into your platform.
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-grey-text leading-relaxed mb-6">
+            <motion.p variants={fadeUp} className="text-grey-text leading-relaxed">
               A REST API for rates, payments, deposit addresses and transaction webhooks. Build on top of CreoHold rather than starting from scratch.
             </motion.p>
-            <motion.div variants={fadeUp}>
-              <Link href="/business/solutions#api" className="inline-flex items-center gap-1 text-sm font-semibold text-green-deep hover:text-green-brand transition-colors">
-                View the API documentation →
-              </Link>
-            </motion.div>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -259,7 +489,7 @@ export default function BusinessContent() {
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.55, ease: EASE }}
           >
-            <ApiKeysPanel />
+            <ApiMockup />
           </motion.div>
         </div>
       </section>
