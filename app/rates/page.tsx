@@ -53,9 +53,9 @@ const ASSET_COLORS: Record<string, { bg: string; text: string }> = {
   ETH:  { bg: "rgba(99,102,241,0.1)",  text: "#6366F1" },
   USDT: { bg: "rgba(0,210,133,0.1)",   text: "#00A86B" },
   USDC: { bg: "rgba(37,99,235,0.1)",   text: "#2563EB" },
-  USD:  { bg: "rgba(0,0,0,0.05)",      text: "#6B7280" },
-  GBP:  { bg: "rgba(0,0,0,0.05)",      text: "#6B7280" },
-  EUR:  { bg: "rgba(0,0,0,0.05)",      text: "#6B7280" },
+  USD:  { bg: "rgba(3,27,44,0.06)",    text: "#6B7280" },
+  GBP:  { bg: "rgba(3,27,44,0.06)",    text: "#6B7280" },
+  EUR:  { bg: "rgba(3,27,44,0.06)",    text: "#6B7280" },
   NGN:  { bg: "rgba(0,145,58,0.1)",    text: "#00913A" },
 };
 
@@ -63,36 +63,36 @@ export default function RatesPage() {
   const [tab, setTab] = useState<Tab>("ngn");
 
   return (
-    <main className="min-h-screen pt-24 pb-20" style={{ background: "#0F0F0F" }}>
+    <main className="min-h-screen pt-24 pb-20 bg-white">
       <div className="max-w-4xl mx-auto px-5 lg:px-8">
 
         {/* Header */}
         <div className="mb-10">
           <p className="text-xs font-semibold text-green-brand uppercase tracking-widest mb-3">Rates</p>
           <div className="flex items-start justify-between gap-4 flex-wrap">
-            <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-bold text-navy tracking-tight">
               Indicative exchange rates.
             </h1>
             <div className="flex items-center gap-2 mt-1">
               <span className="w-1.5 h-1.5 rounded-full bg-green-brand animate-pulse" />
-              <span className="text-xs text-white/40">Live · updates every 5 min</span>
+              <span className="text-xs text-grey-text">Live · updates every 5 min</span>
             </div>
           </div>
-          <p className="text-white/45 text-sm mt-3 max-w-xl">
+          <p className="text-grey-text text-sm mt-3 max-w-xl">
             Rates shown are indicative. The exact rate is locked for 30 seconds when you convert inside your wallet.
           </p>
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-1 p-1 rounded-xl mb-6 w-fit" style={{ background: "rgba(255,255,255,0.05)" }}>
+        <div className="flex gap-1 p-1 rounded-xl mb-6 w-fit bg-grey-light border border-grey-mid">
           {TABS.map(t => (
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                 tab === t.id
-                  ? "bg-white text-[#0a0a0a] shadow-sm"
-                  : "text-white/50 hover:text-white"
+                  ? "bg-navy text-white shadow-sm"
+                  : "text-grey-text hover:text-navy"
               }`}
             >
               {t.label}
@@ -101,23 +101,23 @@ export default function RatesPage() {
         </div>
 
         {/* Table */}
-        <div className="rounded-2xl overflow-hidden border border-white/[0.07]" style={{ background: "#111" }}>
+        <div className="rounded-2xl overflow-hidden border border-grey-mid" style={{ boxShadow: "0 2px 16px rgba(0,0,0,0.06)" }}>
           {/* Table header */}
-          <div className="grid grid-cols-4 px-5 py-3 border-b border-white/[0.07]">
-            <span className="text-[10px] font-semibold text-white/30 uppercase tracking-widest">Asset</span>
-            <span className="text-[10px] font-semibold text-white/30 uppercase tracking-widest text-right">Buy</span>
-            <span className="text-[10px] font-semibold text-white/30 uppercase tracking-widest text-right">Sell</span>
-            <span className="text-[10px] font-semibold text-white/30 uppercase tracking-widest text-right">24h</span>
+          <div className="grid grid-cols-4 px-5 py-3 border-b border-grey-mid bg-grey-light">
+            <span className="text-[10px] font-semibold text-grey-text uppercase tracking-widest">Asset</span>
+            <span className="text-[10px] font-semibold text-grey-text uppercase tracking-widest text-right">Buy</span>
+            <span className="text-[10px] font-semibold text-grey-text uppercase tracking-widest text-right">Sell</span>
+            <span className="text-[10px] font-semibold text-grey-text uppercase tracking-widest text-right">24h</span>
           </div>
 
           {/* Rows */}
           {ROWS[tab].map((row, i) => {
-            const color = ASSET_COLORS[row.asset] ?? { bg: "rgba(0,0,0,0.05)", text: "#6B7280" };
+            const color = ASSET_COLORS[row.asset] ?? { bg: "rgba(3,27,44,0.06)", text: "#6B7280" };
             return (
               <div
                 key={row.asset}
-                className={`grid grid-cols-4 items-center px-5 py-4 hover:bg-white/[0.03] transition-colors ${
-                  i < ROWS[tab].length - 1 ? "border-b border-white/[0.05]" : ""
+                className={`grid grid-cols-4 items-center px-5 py-4 hover:bg-grey-light transition-colors ${
+                  i < ROWS[tab].length - 1 ? "border-b border-grey-mid" : ""
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -128,13 +128,13 @@ export default function RatesPage() {
                     {row.asset.slice(0, 2)}
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-white leading-none mb-0.5">{row.asset}</p>
-                    <p className="text-[10px] text-white/35">{row.name}</p>
+                    <p className="text-sm font-semibold text-navy leading-none mb-0.5">{row.asset}</p>
+                    <p className="text-[10px] text-grey-text">{row.name}</p>
                   </div>
                 </div>
-                <p className="text-sm font-medium text-white tabular-nums text-right">{row.buy}</p>
-                <p className="text-sm text-white/55 tabular-nums text-right">{row.sell}</p>
-                <p className={`text-sm font-semibold tabular-nums text-right ${row.up ? "text-green-brand" : "text-red-400"}`}>
+                <p className="text-sm font-medium text-navy tabular-nums text-right">{row.buy}</p>
+                <p className="text-sm text-grey-text tabular-nums text-right">{row.sell}</p>
+                <p className={`text-sm font-semibold tabular-nums text-right ${row.up ? "text-green-brand" : "text-red-500"}`}>
                   {row.change}
                 </p>
               </div>
@@ -144,12 +144,12 @@ export default function RatesPage() {
 
         {/* Footer note */}
         <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p className="text-xs text-white/25">
+          <p className="text-xs text-grey-text">
             Rates are indicative only and change frequently. Not financial advice.
           </p>
           <Link
             href="https://app.creohold.com/auth/signup"
-            className="inline-flex items-center gap-2 bg-green-brand hover:bg-green-muted text-[#0a0a0a] font-semibold px-5 py-2.5 rounded-xl transition-colors text-sm w-fit"
+            className="inline-flex items-center gap-2 bg-green-brand hover:bg-green-muted text-navy font-semibold px-5 py-2.5 rounded-xl transition-colors text-sm w-fit"
           >
             Open your wallet to convert
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
