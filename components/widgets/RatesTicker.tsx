@@ -47,7 +47,7 @@ export default function RatesTicker({ className = "" }: { className?: string }) 
       <div className="flex items-center gap-2 flex-wrap">
         {error && (
           <span className="text-xs text-red-400">
-            Rates unavailable —{" "}
+            Rates unavailable.{" "}
             <button className="underline" onClick={() => refetch()}>retry</button>
           </span>
         )}

@@ -36,7 +36,7 @@ const GROUPS = [
   {
     heading: "Business accounts",
     faqs: [
-      { q: "Can a company open a CreoHold account?", a: "Yes. Business accounts are available. The same live features — naira wallet, crypto, convert and bills — are available to business accounts. Business-specific features such as multi-user access, roles and approvals are [CONFIRM BUSINESS FEATURE]." },
+      { q: "Can a company open a CreoHold account?", a: "Yes. Business accounts are available. The same live features (naira wallet, crypto, convert and bills) are available to business accounts. Business-specific features such as multi-user access, roles and approvals are [CONFIRM BUSINESS FEATURE]." },
       { q: "What documents does a business need for verification?", a: "Business verification (KYB) requires company registration documents and verification of beneficial ownership. Specific requirements are confirmed at account creation." },
     ],
   },

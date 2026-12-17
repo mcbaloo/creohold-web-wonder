@@ -2,47 +2,26 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import ComingSoonBadge from "@/components/ui/ComingSoonBadge";
-import { features } from "@/lib/features";
 
-const COLS = [
+const LINKS = [
   {
-    heading: "Products",
-    links: [
-      { label: "Personal",          href: "/"                    },
-      { label: "Business",          href: "/business"            },
-      { label: "Naira wallet",      href: "/naira"               },
-      { label: "Crypto",            href: "/crypto"              },
-      { label: "Convert",           href: "/convert"             },
-      { label: "Bills",             href: "/bills"               },
-      { label: "Bulk payouts",      href: "/business/solutions#bulk-payouts",     soon: true  },
-      { label: "Collect payments",  href: "/business/solutions#collect-payments", soon: true  },
-    ],
-  },
-  {
-    heading: "Company",
-    links: [
-      { label: "About",   href: "/about"   },
-      { label: "Contact", href: "/contact" },
+    heading: "Product",
+    items: [
+      { label: "Personal", href: "/" },
+      { label: "Business", href: "/business" },
     ],
   },
   {
     heading: "Resources",
-    links: [
+    items: [
       { label: "Help",     href: "/help"     },
       { label: "Security", href: "/security" },
-      { label: "Rates",    href: "/rates"    },
-    ],
-  },
-  {
-    heading: "Developers",
-    links: [
-      { label: "API documentation", href: "/business/solutions#api", soon: true },
+      { label: "About",    href: "/about"    },
     ],
   },
   {
     heading: "Legal",
-    links: [
+    items: [
       { label: "Privacy policy",   href: "/legal/privacy" },
       { label: "Terms of service", href: "/legal/terms"   },
     ],
@@ -52,19 +31,15 @@ const COLS = [
 export default function Footer() {
   const pathname = usePathname();
   const isBusiness = pathname.startsWith("/business");
-  const footerBg = isBusiness ? "#0a0a0a" : "#052338";
-  const textColor = "text-white";
-  const textHoverColor = "text-green-brand";
 
   return (
     <footer
       className="border-t border-white/8"
-      style={{ background: footerBg }}
+      style={{ background: isBusiness ? "#0a0a0a" : "#052338" }}
       aria-label="Site footer"
     >
-      <div className="max-w-7xl mx-auto px-4 lg:px-4 pt-14 pb-10">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-7 gap-10 mb-14">
-          {/* Brand */}
+      <div className="max-w-7xl mx-auto px-5 lg:px-8 pt-14 pb-10">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-10 mb-14">
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2.5 mb-4">
               <Image src="/brand/creohold-emblem.svg" alt="" width={28} height={28} aria-hidden="true" />
@@ -73,42 +48,27 @@ export default function Footer() {
             <p className="text-sm text-white/50 leading-relaxed mb-5 max-w-xs">
               Hold value, move freely.
             </p>
-            <address className="not-italic text-sm text-white leading-relaxed">
+            <address className="not-italic text-sm text-white/50 leading-relaxed">
               7, Riliwan Lawal Street<br />
               Lagos, Nigeria<br />
               <a href="tel:+2347033761997" className="hover:text-white transition-colors">07033761997</a><br />
-              <a href="mailto:info@creohold.com" className="hover:text-green-brand transition-colors">info@creohold.com</a>
+              <a href="mailto:info@creohold.com" className="hover:text-white transition-colors">info@creohold.com</a>
             </address>
-            <div className="flex gap-3 mt-5">
-              {["Twitter / X", "LinkedIn", "Instagram"].map(s => (
-                <span key={s} className="text-[10px] text-white border border-white/40 px-2 py-1 rounded">
-                  {s}
-                </span>
-              ))}
-            </div>
           </div>
 
-          {/* Nav columns */}
-          {COLS.map(col => (
+          {LINKS.map(col => (
             <nav key={col.heading} aria-label={col.heading}>
-              <p className="text-[10px] font-semibold text-green-brand uppercase tracking-widest mb-4">
+              <p className="text-[10px] font-semibold text-white/40 uppercase tracking-widest mb-4">
                 {col.heading}
               </p>
-              <ul className="flex flex-col gap-2.5">
-                {col.links.map(link => {
-                  const isSoon = "soon" in link && link.soon;
-                  return (
-                    <li key={link.label} className="flex items-center gap-2">
-                      <Link
-                        href={link.href}
-                        className={`text-sm ${textColor} hover:${textHoverColor} transition-colors`}
-                      >
-                        {link.label}
-                      </Link>
-                      {isSoon && <ComingSoonBadge />}
-                    </li>
-                  );
-                })}
+              <ul className="flex flex-col gap-3">
+                {col.items.map(link => (
+                  <li key={link.label}>
+                    <Link href={link.href} className="text-sm text-white/70 hover:text-white transition-colors">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </nav>
           ))}

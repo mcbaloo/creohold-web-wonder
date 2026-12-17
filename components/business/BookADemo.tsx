@@ -3,8 +3,6 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { api } from "@/lib/api";
 import type { DemoRequest } from "@/lib/api";
-import GridPattern from "@/components/ui/GridPattern";
-
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 type FormState = "idle" | "loading" | "success";
@@ -76,8 +74,6 @@ export default function BookADemo() {
           background: "radial-gradient(ellipse 60% 55% at 30% 50%, rgba(0,210,133,0.10), rgba(10,10,10,0) 60%)",
         }}
       />
-      <GridPattern variant="dots" size={28} color="rgba(255,255,255,0.03)" />
-
       <div className="relative max-w-7xl mx-auto px-5 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 items-start">
 

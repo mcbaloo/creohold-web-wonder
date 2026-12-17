@@ -1,72 +1,91 @@
 "use client";
 import { motion } from "framer-motion";
-import WalletPreview from "@/components/widgets/WalletPreview";
-import RatesTicker from "@/components/widgets/RatesTicker";
-import GridPattern from "@/components/ui/GridPattern";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+const TXS = [
+  { label: "Bank deposit",       time: "Today",      amount: "+₦50,000",     pos: true  },
+  { label: "Electricity, EKEDC", time: "Yesterday",  amount: "−₦12,000",     pos: false },
+  { label: "BTC received",       time: "2 days ago", amount: "+0.00124 BTC",  pos: true  },
+];
+
+function WalletCard() {
+  return (
+    <div className="bg-navy border border-white/10 rounded-2xl overflow-hidden w-72 max-w-full"
+      style={{ boxShadow: "0 20px 60px rgba(3,27,44,0.35)" }}>
+      <div className="px-5 py-4 border-b border-white/8">
+        <p className="text-xs text-white/40 mb-0.5">My wallet</p>
+        <p className="text-2xl font-bold text-white tabular-nums">₦125,000.00</p>
+        <p className="text-xs text-green-brand mt-1">+₦50,000 this week</p>
+      </div>
+      <div className="grid grid-cols-2 gap-2 px-5 py-3 border-b border-white/8">
+        <div className="bg-green-brand/10 border border-green-brand/25 text-green-brand text-xs font-semibold py-2.5 rounded-xl text-center">Add money</div>
+        <div className="bg-white/5 border border-white/10 text-white/55 text-xs font-semibold py-2.5 rounded-xl text-center">Withdraw</div>
+      </div>
+      <div className="px-5 py-3 space-y-3">
+        {TXS.map(tx => (
+          <div key={tx.label} className="flex justify-between items-center">
+            <div>
+              <p className="text-xs font-medium text-white">{tx.label}</p>
+              <p className="text-[10px] text-white/35">{tx.time}</p>
+            </div>
+            <span className={`text-xs font-semibold tabular-nums ${tx.pos ? "text-green-brand" : "text-white/40"}`}>{tx.amount}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const STATS = [
+  { value: "5",   label: "Currencies" },
+  { value: "0%",  label: "Hidden fees" },
+  { value: "30s", label: "Rate lock" },
+];
 
 export default function HeroSection() {
   return (
     <section
-      className="relative overflow-hidden pt-16 min-h-screen flex items-center"
+      className="relative overflow-hidden pt-16 min-h-screen flex items-center bg-white"
       aria-label="Introduction"
-      style={{
-        background: `
-          radial-gradient(ellipse 70% 60% at 75% 20%, rgba(0,210,133,0.18), rgba(0,163,104,0.06) 40%, rgba(5,35,56,0) 70%),
-          linear-gradient(180deg, #031B2C 0%, #052338 100%)
-        `,
-      }}
     >
-      {/* Floating orbs */}
-      <motion.div
+      {/* Subtle green radial — top right */}
+      <div
+        className="absolute top-0 right-0 w-[700px] h-[700px] rounded-full pointer-events-none"
+        style={{ background: "radial-gradient(circle, rgba(0,210,133,0.05) 0%, transparent 70%)" }}
         aria-hidden="true"
-        className="absolute top-1/4 right-1/4 w-[600px] h-[400px] bg-green-brand/[0.07] rounded-full blur-[100px] pointer-events-none"
-        animate={{ x: [-20, 20, -20], y: [10, -15, 10] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
       />
-      <motion.div
-        aria-hidden="true"
-        className="absolute bottom-1/4 left-10 w-72 h-72 bg-green-deep/[0.08] rounded-full blur-[80px] pointer-events-none"
-        animate={{ x: [15, -15, 15], y: [-10, 15, -10] }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-      />
-
-      {/* Dot grid — fades at edges */}
-      <GridPattern variant="dots-faint" size={32} color="rgba(0,210,133,0.06)" />
 
       <div className="relative max-w-7xl mx-auto px-5 lg:px-8 py-16 md:py-24 w-full">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
-          {/* Left — copy */}
+          {/* Left: text */}
           <motion.div
             initial="hidden"
             animate="visible"
             variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
           >
-            {/* <motion.div
+            <motion.div
               variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-green-brand bg-green-brand/8 border border-green-brand/15 px-3 py-1.5 rounded-full mb-6"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-green-deep bg-green-brand/8 border border-green-brand/20 px-3 py-1.5 rounded-full mb-6"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-green-brand shrink-0 animate-pulse" aria-hidden="true" />
+              <span className="w-1.5 h-1.5 rounded-full bg-green-brand shrink-0" aria-hidden="true" />
               Available now in Nigeria
-            </motion.div> */}
+            </motion.div>
 
             <motion.h1
               variants={{ hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } }}
-              className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.02] tracking-tight mb-6"
+              className="text-5xl sm:text-6xl lg:text-7xl font-bold text-navy leading-[1.02] tracking-tight mb-6"
             >
               Hold value,<br />
-              <span className="text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(90deg, #00D285, #006C44)" }}>
-                move freely.
-              </span>
+              <span className="text-green-brand">move freely.</span>
             </motion.h1>
 
             <motion.p
               variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }}
-              className="text-lg text-white/55 max-w-md mb-8 leading-relaxed"
+              className="text-lg text-grey-text max-w-md mb-8 leading-relaxed"
             >
-              A digital wallet for Nigeria. Hold naira, send and receive crypto, pay bills and convert currencies — all in one place.
+              A digital wallet for Nigeria. Hold naira, send and receive crypto, pay bills and convert currencies, all in one place.
             </motion.p>
 
             <motion.div
@@ -75,7 +94,7 @@ export default function HeroSection() {
             >
               <a
                 href="https://app.creohold.com/auth/signup"
-                className="inline-flex items-center gap-2 bg-green-brand hover:bg-green-muted text-navy font-semibold px-6 py-3.5 rounded-xl transition-all duration-200 text-sm shadow-lg shadow-green-brand/20 hover:shadow-[0_4px_20px_rgba(0,210,133,0.4)]"
+                className="inline-flex items-center gap-2 bg-green-brand hover:bg-green-muted text-navy font-semibold px-6 py-3.5 rounded-xl transition-colors text-sm"
               >
                 Open your wallet
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -84,29 +103,32 @@ export default function HeroSection() {
               </a>
               <a
                 href="https://app.creohold.com/auth/signin"
-                className="inline-flex items-center gap-2 border border-white/15 hover:border-white/30 text-white/70 hover:text-white font-medium px-6 py-3.5 rounded-xl transition-colors text-sm"
+                className="inline-flex items-center gap-2 border border-grey-mid hover:border-navy/40 text-navy font-medium px-6 py-3.5 rounded-xl transition-colors text-sm"
               >
                 Sign in
               </a>
             </motion.div>
 
-            <motion.p
-              variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 0.4, ease: EASE } } }}
-              className="text-xs text-white/30 mb-10"
-            >
-              Sign in with Google or Apple supported
-            </motion.p>
-
+            {/* Stats row */}
             <motion.div
               variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 0.5, ease: EASE } } }}
-              className="border-t border-white/8 pt-6"
+              className="flex items-center gap-6 pt-8 border-t border-grey-mid"
             >
-              <p className="text-[10px] font-semibold text-white/25 uppercase tracking-widest mb-3">Live rates</p>
-              <RatesTicker />
+              {STATS.map((s, i) => (
+                <div key={s.label} className="flex items-center gap-6">
+                  <div>
+                    <p className="text-2xl font-bold text-navy tabular-nums">{s.value}</p>
+                    <p className="text-xs text-grey-text mt-0.5">{s.label}</p>
+                  </div>
+                  {i < STATS.length - 1 && (
+                    <div className="w-px h-10 bg-grey-mid" aria-hidden="true" />
+                  )}
+                </div>
+              ))}
             </motion.div>
           </motion.div>
 
-          {/* Right — wallet preview with floating cards */}
+          {/* Right: photo + floating wallet card */}
           <motion.div
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
@@ -114,35 +136,39 @@ export default function HeroSection() {
             className="flex justify-center lg:justify-end"
           >
             <div className="relative">
-              {/* Glow behind wallet */}
-              <div className="absolute inset-0 bg-green-brand/10 rounded-3xl blur-3xl scale-110" aria-hidden="true" />
-
-              <div className="relative z-10">
-                <WalletPreview variant="personal" />
+              {/* Stock photo — desktop only */}
+              <div className="hidden lg:block relative overflow-hidden rounded-3xl" style={{ width: 340, height: 440 }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/photos/hero-person.jpg"
+                  alt=""
+                  aria-hidden="true"
+                  className="w-full h-full object-cover"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{ background: "linear-gradient(to top, rgba(3,27,44,0.65) 0%, transparent 55%)" }}
+                />
               </div>
 
-              {/* Floating business card */}
+              {/* Wallet card: floats over photo on desktop, standalone on mobile */}
               <motion.div
-                className="absolute -bottom-6 -left-10 z-20 hidden lg:block"
+                className="lg:absolute lg:-bottom-8 lg:-left-20 lg:z-10"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease: EASE, delay: 0.8 }}
               >
-                <div className="bg-navy border border-white/10 rounded-xl p-3 shadow-xl w-44 backdrop-blur-sm">
-                  <p className="text-[9px] font-semibold text-white/30 uppercase tracking-widest mb-1">Business</p>
-                  <p className="text-xs text-white font-semibold">₦2,840,000</p>
-                  <p className="text-[10px] text-white/40 mt-0.5">Company wallet</p>
-                </div>
+                <WalletCard />
               </motion.div>
 
-              {/* Floating alert */}
+              {/* BTC notification — desktop only */}
               <motion.div
                 className="absolute -top-4 -right-6 z-20 hidden lg:block"
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease: EASE, delay: 1.0 }}
               >
-                <div className="bg-navy-mid border border-green-brand/25 rounded-xl px-3 py-2 shadow-xl backdrop-blur-sm">
+                <div className="bg-navy border border-green-brand/25 rounded-xl px-3 py-2 shadow-xl">
                   <p className="text-[9px] font-semibold text-green-brand mb-0.5">BTC received</p>
                   <p className="text-[10px] text-white/60">+0.00124 BTC</p>
                 </div>
@@ -153,8 +179,7 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Bottom fade to next section */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-b from-transparent to-navy pointer-events-none" aria-hidden="true" />
+      <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-b from-transparent to-[#F7F9FC] pointer-events-none" aria-hidden="true" />
     </section>
   );
 }

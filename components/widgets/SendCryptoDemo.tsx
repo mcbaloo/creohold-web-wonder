@@ -68,14 +68,14 @@ export default function SendCryptoDemo({ className = "" }: { className?: string 
         <div>
           <p className="text-white font-semibold mb-1">Transaction submitted</p>
           <p className="text-sm text-white/50">
-            {amount} {asset} sent — arriving in ~{fee?.estimatedMinutes ?? 10} min
+            {amount} {asset} sent, arriving in ~{fee?.estimatedMinutes ?? 10} min
           </p>
         </div>
         <a
           href="https://app.creohold.com/auth/signup"
           className="w-full mt-2 flex items-center justify-center gap-2 bg-green-brand hover:bg-green-muted text-navy font-semibold py-3 rounded-lg transition-colors text-sm"
         >
-          Do this for real — create your wallet
+          Open your wallet to send for real
         </a>
         <button onClick={() => setStep("compose")} className="text-xs text-white/30 hover:text-white/60">
           Try again

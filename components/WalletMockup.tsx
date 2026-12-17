@@ -60,7 +60,7 @@ function CryptoContent() {
           <circle cx="6" cy="6" r="5.5" stroke="#00D285"/>
           <path d="M6 4v3M6 8.5v.5" stroke="#00D285" strokeWidth="1.2" strokeLinecap="round"/>
         </svg>
-        <p className="text-xs text-green-brand font-medium">Fee: ₦245 — shown before you confirm</p>
+        <p className="text-xs text-green-brand font-medium">Fee: ₦245 (shown before you confirm)</p>
       </div>
       <button className="w-full bg-green-brand text-navy text-xs font-bold py-2.5 rounded-lg mt-auto">
         Confirm send

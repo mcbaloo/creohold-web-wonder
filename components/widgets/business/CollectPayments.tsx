@@ -107,7 +107,7 @@ export default function CollectPayments() {
               </div>
               <div>
                 <p className="text-xs font-semibold text-green-deep">Payment received!</p>
-                <p className="text-[10px] text-grey-text">₦25,000 from customer — just now</p>
+                <p className="text-[10px] text-grey-text">₦25,000 from customer, just now</p>
               </div>
             </motion.div>
           ) : (
