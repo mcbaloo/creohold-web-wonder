@@ -3,13 +3,9 @@ import WalletPreview from "@/components/widgets/WalletPreview";
 
 export default function PersonalBusinessSplit() {
   return (
-    <section className="py-16 md:py-24 relative overflow-hidden" aria-label="Personal and business accounts"
-      style={{ background: "#F4FAF7" }}>
-      {/* Faint radial glows */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-green-brand/5 rounded-full blur-[80px] pointer-events-none" aria-hidden="true" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-green-deep/4 rounded-full blur-[80px] pointer-events-none" aria-hidden="true" />
-
-      <div className="relative max-w-7xl mx-auto px-5 lg:px-8">
+    <section className="py-16 md:py-24" aria-label="Personal and business accounts"
+      style={{ background: "#F7F9FC" }}>
+      <div className="max-w-7xl mx-auto px-5 lg:px-8">
         <div className="text-center mb-12">
           <p className="text-xs font-semibold text-green-deep uppercase tracking-widest mb-3">Available today</p>
           <h2 className="text-3xl sm:text-4xl font-bold text-navy tracking-tight">
@@ -20,7 +16,7 @@ export default function PersonalBusinessSplit() {
         <div className="grid lg:grid-cols-2 gap-6">
           {/* Personal */}
           <div className="bg-white border border-grey-mid rounded-2xl p-7 flex flex-col"
-            style={{ boxShadow: "0 4px 24px rgba(0,0,0,0.06)", background: "linear-gradient(135deg, rgba(0,210,133,0.04) 0%, #FFFFFF 60%)" }}>
+            style={{ boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
             <div className="flex justify-between items-start mb-6">
               <div>
                 <p className="text-xs font-semibold text-green-deep uppercase tracking-widest mb-2">Personal</p>
@@ -49,21 +45,15 @@ export default function PersonalBusinessSplit() {
               ))}
             </ul>
 
-            <div className="flex gap-3">
-              <a href="https://app.creohold.com/auth/signup"
-                className="flex-1 text-center bg-green-brand hover:bg-green-muted text-navy font-semibold py-3 rounded-xl transition-colors text-sm">
-                Open personal wallet
-              </a>
-              <Link href="/naira"
-                className="border border-grey-mid hover:border-navy text-navy px-4 py-3 rounded-xl transition-colors text-sm">
-                Learn more
-              </Link>
-            </div>
+            <a href="https://app.creohold.com/auth/signup"
+              className="text-center bg-green-brand hover:bg-green-muted text-navy font-semibold py-3 rounded-xl transition-colors text-sm">
+              Open personal wallet
+            </a>
           </div>
 
           {/* Business */}
           <div className="bg-white border border-grey-mid rounded-2xl p-7 flex flex-col"
-            style={{ boxShadow: "0 4px 24px rgba(0,0,0,0.06)", background: "linear-gradient(135deg, rgba(0,108,68,0.04) 0%, #FFFFFF 60%)" }}>
+            style={{ boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
             <div className="flex justify-between items-start mb-6">
               <div>
                 <p className="text-xs font-semibold text-green-deep uppercase tracking-widest mb-2">Business</p>
