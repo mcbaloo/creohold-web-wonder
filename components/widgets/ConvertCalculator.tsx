@@ -165,7 +165,7 @@ export default function ConvertCalculator({ className = "" }: { className?: stri
         href="https://app.creohold.com/auth/signup"
         className="mt-4 w-full flex items-center justify-center gap-2 bg-green-brand hover:bg-green-muted text-navy font-semibold py-3 rounded-lg transition-colors text-sm"
       >
-        Do this for real — create your wallet
+        Open your wallet to convert for real
       </a>
     </div>
   );

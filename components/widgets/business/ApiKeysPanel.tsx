@@ -26,7 +26,7 @@ export default function ApiKeysPanel() {
       <div className="px-5 py-4 border-b border-grey-mid flex items-center justify-between">
         <div>
           <p className="text-sm font-semibold text-navy">Developer API</p>
-          <p className="text-xs text-grey-text mt-0.5">Test key — no real data</p>
+          <p className="text-xs text-grey-text mt-0.5">Test key, no real data</p>
         </div>
         <ComingSoonBadge />
       </div>
@@ -99,7 +99,7 @@ export default function ApiKeysPanel() {
                 </div>
               </div>
 
-              <a href="/business/solutions#api" className="inline-flex items-center gap-1 text-xs font-semibold text-green-deep hover:text-green-brand transition-colors">
+              <a href="/business" className="inline-flex items-center gap-1 text-xs font-semibold text-green-deep hover:text-green-brand transition-colors">
                 Full API documentation →
               </a>
             </motion.div>

@@ -29,7 +29,7 @@ export default function AboutPage() {
           <div>
             <h2 className="text-xl font-semibold text-white mb-3">The name</h2>
             <p>
-              CreoHold draws from the Spanish <em className="text-white/80">creer</em> — to believe. We believe
+              CreoHold draws from the Spanish <em className="text-white/80">creer</em>, meaning to believe. We believe
               in a financial system that moves with people, not against them. The second half,
               <em className="text-white/80"> Hold</em>, speaks to stability: a place to hold value
               safely while remaining free to move it.
@@ -40,7 +40,7 @@ export default function AboutPage() {
             <h2 className="text-xl font-semibold text-white mb-3">The emblem</h2>
             <p>
               The emblem carries several meanings at once. The arc of the C traces the shape of
-              a shield — protection for your funds. It also represents the intersection of two worlds:
+              a shield, protecting your funds. It also represents the intersection of two worlds:
               crypto meeting fiat, businesses meeting individuals. The navy rectangle grounds the mark
               in stability; the green arc signals the digital economy it bridges into.
             </p>
@@ -49,10 +49,9 @@ export default function AboutPage() {
           <div>
             <h2 className="text-xl font-semibold text-white mb-3">The mission</h2>
             <p>
-              We are building financial infrastructure for Nigeria — starting with a wallet that
+              We are building financial infrastructure for Nigeria, starting with a wallet that
               holds naira and crypto in one place and lets you pay bills, convert currencies and
-              send funds without switching apps. No complexity, no hidden fees, no waiting.
-              Hold value, move freely.
+              send funds without switching apps. Hold value, move freely.
             </p>
           </div>
         </div>

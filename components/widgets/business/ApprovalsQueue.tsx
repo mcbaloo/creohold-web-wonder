@@ -8,7 +8,7 @@ const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 type Status = "pending" | "approved" | "rejected";
 
 const INITIAL = [
-  { id: "1", maker: "Emeka Nwosu",     action: "Bulk payout — 4 recipients",  amount: "₦445,000",  time: "10m ago" },
+  { id: "1", maker: "Emeka Nwosu",     action: "Bulk payout, 4 recipients",  amount: "₦445,000",  time: "10m ago" },
   { id: "2", maker: "Fatima Aliyu",    action: "Send 0.05 BTC to external",    amount: "0.05 BTC",  time: "1h ago" },
   { id: "3", maker: "Chukwuemeka Eze", action: "Pay IKEDC electricity bill",    amount: "₦85,000",   time: "3h ago" },
 ];

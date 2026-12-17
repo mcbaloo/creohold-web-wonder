@@ -50,7 +50,7 @@ export default function BillPayDemo({ className = "" }: { className?: string }) 
         </div>
         <div>
           <p className="text-white font-semibold mb-1">Payment successful</p>
-          <p className="text-sm text-white/50">{biller?.name} — ₦{payAmount.toLocaleString()}</p>
+          <p className="text-sm text-white/50">{biller?.name} · ₦{payAmount.toLocaleString()}</p>
           {customerValidation?.customerName && (
             <p className="text-xs text-white/30 mt-1">for {customerValidation.customerName}</p>
           )}
@@ -71,7 +71,7 @@ export default function BillPayDemo({ className = "" }: { className?: string }) 
           href="https://app.creohold.com/auth/signup"
           className="w-full flex items-center justify-center gap-2 bg-green-brand hover:bg-green-muted text-navy font-semibold py-3 rounded-lg transition-colors text-sm"
         >
-          Do this for real — create your wallet
+          Open your wallet to pay bills for real
         </a>
         <button onClick={() => { setStep("category"); setCategory(null); setBiller(null); setCustomerNum(""); setPlanId(""); }} className="text-xs text-white/30 hover:text-white/60">
           Try again
@@ -226,7 +226,7 @@ export default function BillPayDemo({ className = "" }: { className?: string }) 
             disabled={biller.plans ? !planId : !parseInt(freeAmount)}
             className="w-full bg-green-brand hover:bg-green-muted disabled:opacity-30 disabled:cursor-not-allowed text-navy font-semibold py-3 rounded-lg transition-colors text-sm"
           >
-            Review — ₦{payAmount.toLocaleString()}
+            Review ₦{payAmount.toLocaleString()}
           </button>
         </>
       )}
