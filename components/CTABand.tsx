@@ -9,7 +9,7 @@ export default function CTABand() {
           Open your wallet in<br className="hidden sm:block" /> under two minutes.
         </h2>
         <p className="text-white/60 max-w-md mx-auto mb-10 leading-relaxed">
-          Available now in Nigeria. Hold naira, send crypto, pay bills — from one place.
+          Available now in Nigeria. Hold naira, send crypto, pay bills, all from one place.
         </p>
         <a
           href="https://app.creohold.com/auth/signin"

@@ -210,7 +210,7 @@ const FEATURES: Feature[] = [
   {
     id: "bills",
     label: "Pay bills",
-    heading: "Airtime, data, electricity, TV — settled.",
+    heading: "Airtime, data, electricity and TV. Settled.",
     body: "Pay your most common Nigerian bills without leaving the wallet. Airtime, data, electricity and TV subscriptions, powered by Bank78.",
     bullets: [
       "Airtime and data for major networks",

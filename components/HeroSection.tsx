@@ -24,7 +24,7 @@ export default function HeroSection() {
             </h1>
 
             <p className="text-lg text-white/60 max-w-md mb-8 leading-relaxed">
-              A digital wallet that holds your naira and cryptocurrency in one place. Fund it, send crypto, pay bills — without switching apps.
+              A digital wallet that holds your naira and cryptocurrency in one place. Fund it, send crypto, pay bills, without switching apps.
             </p>
 
             {/* Cycling tab labels */}
