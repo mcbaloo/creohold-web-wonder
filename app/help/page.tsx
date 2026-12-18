@@ -6,16 +6,16 @@ const GROUPS = [
   {
     heading: "Getting started",
     faqs: [
-      { q: "Who can open a CreoHold wallet?", a: "Anyone who is 18 or older and resident in Nigeria. You will need a valid government-issued ID to pass identity verification." },
-      { q: "How long does identity verification take?", a: "Verification is typically quick. Upload a valid ID and a selfie; we check them against Nigerian KYC requirements. Your wallet is active once verification passes. Exact timing is [TIME TO CONFIRM]." },
+      { q: "Who can open a CreoHold wallet?", a: "Anyone who is 18 or older and resident in a supported market. You will need a valid government-issued ID to pass identity verification." },
+      { q: "How long does identity verification take?", a: "Verification is typically quick. Upload a valid ID and a selfie; we check them against local identity requirements. Your wallet is active once verification passes. Exact timing is [TIME TO CONFIRM]." },
       { q: "Can I sign in with Google or Apple?", a: "Yes. You can use Google or Apple sign-in to create and access your CreoHold wallet." },
     ],
   },
   {
     heading: "Naira wallet",
     faqs: [
-      { q: "How do I fund my naira balance?", a: "Transfer naira from any Nigerian bank account to your wallet account number. The funds appear in your wallet balance once the bank transfer clears." },
-      { q: "Can I withdraw my naira at any time?", a: "Yes. You can withdraw to any registered Nigerian bank account. Processing times depend on the receiving bank." },
+      { q: "How do I fund my naira balance?", a: "Transfer naira from any supported bank account to your wallet account number. The funds appear in your wallet balance once the bank transfer clears." },
+      { q: "Can I withdraw my naira at any time?", a: "Yes. You can withdraw to any supported bank account. Processing times depend on the receiving bank." },
     ],
   },
   {
@@ -29,7 +29,7 @@ const GROUPS = [
   {
     heading: "Bills",
     faqs: [
-      { q: "What bills can I pay through CreoHold?", a: "Airtime and data for major Nigerian networks, electricity for the main DISCOs, and TV subscriptions including DStv, GOtv and StarTimes. Bill payments are powered by [CONFIRM PARTNER]." },
+      { q: "What bills can I pay through CreoHold?", a: "Airtime and data for major local networks, electricity and TV subscriptions in supported markets. Bill payments are powered by our infrastructure partners." },
       { q: "Is the customer name shown before I pay?", a: "Yes. For meters, smart cards and phone numbers that require a customer lookup, we show the account name before you confirm payment." },
     ],
   },
