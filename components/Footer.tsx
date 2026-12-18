@@ -9,14 +9,16 @@ const LINKS = [
     items: [
       { label: "Personal", href: "/" },
       { label: "Business", href: "/business" },
+      { label: "Pricing",  href: "/pricing"  },
+      { label: "Rates",    href: "/rates"    },
     ],
   },
   {
-    heading: "Resources",
+    heading: "Company",
     items: [
-      { label: "Help",     href: "/help"     },
-      { label: "Security", href: "/security" },
       { label: "About",    href: "/about"    },
+      { label: "Security", href: "/security" },
+      { label: "Help",     href: "/help"     },
     ],
   },
   {
