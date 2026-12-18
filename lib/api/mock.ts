@@ -18,7 +18,7 @@ const addressPatterns: Record<Network, RegExp> = {
 // Simulate occasional transient errors (dev only)
 const maybeError = () => {
   if (process.env.NODE_ENV === "development" && Math.random() < 0.04) {
-    throw new Error("Simulated network error — retry");
+    throw new Error("Simulated network error - retry");
   }
 };
 

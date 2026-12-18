@@ -29,7 +29,7 @@ function Tick({ rate, prev }: { rate: AssetRate; prev?: AssetRate }) {
         {formatNGN(rate.priceNGN)}
       </span>
       <span className={`text-[10px] font-semibold ${up ? "text-green-brand" : dn ? "text-red-400" : "text-white/40"}`}>
-        {up ? "▲" : dn ? "▼" : "—"} {Math.abs(rate.change24hPct).toFixed(2)}%
+        {up ? "▲" : dn ? "▼" : "-"} {Math.abs(rate.change24hPct).toFixed(2)}%
       </span>
     </div>
   );

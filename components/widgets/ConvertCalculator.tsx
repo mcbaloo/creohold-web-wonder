@@ -135,7 +135,7 @@ export default function ConvertCalculator({ className = "" }: { className?: stri
             </span>
           )}
           {!isLoading && !quote && !error && (
-            <span className="text-white/20">—</span>
+            <span className="text-white/20">-</span>
           )}
         </div>
       </div>
