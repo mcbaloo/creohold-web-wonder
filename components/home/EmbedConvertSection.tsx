@@ -1,5 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -28,24 +29,26 @@ function ConvertCard() {
         </div>
         <p className="text-2xl font-bold text-green-brand tabular-nums">0.00031562</p>
       </div>
-      <div className="flex justify-between items-center text-xs mb-4 px-1">
+      <div className="flex justify-between items-center text-xs mb-4 px-1 gap-x-2">
         <span className="text-white/30">1 BTC = ₦158,432,500</span>
         <span className="text-white/40 bg-white/5 border border-white/8 px-2.5 py-1 rounded-full">Locked 30s</span>
       </div>
-      <div className="bg-green-brand text-navy font-semibold py-3 rounded-xl text-sm text-center">
-        Open your wallet to convert
-      </div>
+      <Link
+        href="/convert"
+        className="block bg-green-brand text-navy font-semibold py-3 rounded-xl text-sm text-center hover:bg-green-muted transition-colors"
+      >
+        Try the converter
+      </Link>
     </div>
   );
 }
 
 export default function EmbedConvertSection() {
   return (
-    <section
-      className="py-16 md:py-24 bg-white"
-      aria-label="Currency conversion"
-    >
+    <section className="py-16 md:py-24 bg-white" aria-label="Currency conversion">
       <div className="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+
+        {/* Left: text */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -66,12 +69,13 @@ export default function EmbedConvertSection() {
           </motion.h2>
           <motion.p
             variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }}
-            className="text-grey-text leading-relaxed mb-6"
+            className="text-grey-text leading-relaxed"
           >
             Live indicative rates. The exact rate is locked for 30 seconds when you convert inside your wallet.
           </motion.p>
         </motion.div>
 
+        {/* Right: photo + floating ConvertCard */}
         <motion.div
           initial={{ opacity: 0, x: 30 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -80,7 +84,6 @@ export default function EmbedConvertSection() {
           className="flex justify-center lg:justify-end"
         >
           <div className="relative">
-            {/* Stock photo — desktop only */}
             <div className="hidden lg:block overflow-hidden rounded-3xl" style={{ width: 340, height: 440 }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -89,16 +92,18 @@ export default function EmbedConvertSection() {
                 aria-hidden="true"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 rounded-3xl"
-                style={{ background: "linear-gradient(to top, rgba(3,27,44,0.5) 0%, transparent 55%)" }} />
+              <div
+                className="absolute inset-0 rounded-3xl"
+                style={{ background: "linear-gradient(to top, rgba(3,27,44,0.5) 0%, transparent 55%)" }}
+              />
             </div>
-
             {/* ConvertCard: floats over photo on desktop, standalone on mobile */}
             <div className="lg:absolute lg:-bottom-6 lg:-left-20 lg:z-10">
               <ConvertCard />
             </div>
           </div>
         </motion.div>
+
       </div>
     </section>
   );

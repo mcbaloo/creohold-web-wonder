@@ -8,4 +8,4 @@ Features marked `"coming-soon"` in `lib/features.ts`. Each is fully built as an 
 | Team and approvals | coming-soon | `ApprovalsQueue`, `TeamRoles` | Needs backend: role-based auth, maker/checker workflow, team invite emails |
 | Collect payments | coming-soon | `CollectPayments` | Needs backend: payment link generation, webhook for confirmation |
 | Developer API | coming-soon | `ApiKeysPanel` | Needs backend: key issuance, scopes, usage tracking |
-| Book a demo form | n/a | `BookADemo` | Submits to `submitDemoRequest()` mock — needs a real endpoint or form service (e.g. Formspree, HubSpot) before launch. Currently sends nothing. |
+| Book a demo form | n/a | `BookADemo` | Submits to `submitDemoRequest()` mock - needs a real endpoint or form service (e.g. Formspree, HubSpot) before launch. Currently sends nothing. |

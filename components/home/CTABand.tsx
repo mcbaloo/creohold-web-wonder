@@ -30,7 +30,7 @@ export default function CTABand() {
           variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }}
           className="text-white/50 max-w-sm mx-auto mb-10 leading-relaxed"
         >
-          Available in Nigeria. Personal and business accounts.
+          Personal and business accounts. Available in select markets.
         </motion.p>
         <motion.div
           variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }}

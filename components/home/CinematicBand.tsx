@@ -1,10 +1,10 @@
 export default function CinematicBand() {
   return (
-    <div className="px-4 md:px-8 py-4">
+    <div className="bg-white px-4 md:px-8 py-4">
     <section
       className="relative overflow-hidden rounded-3xl"
       style={{ height: 500 }}
-      aria-label="Built for Nigeria"
+      aria-label="Move money without limits"
     >
       {/* Background photo */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -25,7 +25,7 @@ export default function CinematicBand() {
       {/* Content */}
       <div className="relative h-full max-w-7xl mx-auto px-5 lg:px-8 flex items-center">
         <div className="max-w-xl">
-          <p className="text-xs font-semibold text-green-brand uppercase tracking-widest mb-4">Built for Nigeria</p>
+          <p className="text-xs font-semibold text-green-brand uppercase tracking-widest mb-4">Built for movement</p>
           <h2 className="text-4xl sm:text-5xl font-bold text-white leading-tight tracking-tight mb-6">
             Move money<br />without limits.
           </h2>

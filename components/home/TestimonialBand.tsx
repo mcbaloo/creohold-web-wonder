@@ -35,8 +35,8 @@ export default function TestimonialBand() {
           {TESTIMONIALS.map(t => (
             <div
               key={t.name}
-              className="bg-white border border-grey-mid rounded-2xl p-6 flex flex-col gap-4"
-              style={{ boxShadow: "0 4px 24px rgba(0,0,0,0.08)" }}
+              className="bg-white border-[0.2] border-grey-mid rounded-2xl p-6 flex flex-col gap-4"
+              style={{ boxShadow: "0 4px 24px rgba(0,0,0,0.06)" }}
             >
               {/* Quote mark */}
               <svg width="24" height="18" viewBox="0 0 24 18" fill="none" aria-hidden="true">

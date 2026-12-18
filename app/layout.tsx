@@ -4,6 +4,7 @@ import "./globals.css";
 import QueryProvider from "@/components/QueryProvider";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
+import SmoothScroll from "@/components/SmoothScroll";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -14,10 +15,10 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: { default: "CreoHold", template: "%s - CreoHold" },
-  description: "A digital wallet for Nigeria. Hold naira, send and receive crypto, convert currencies and pay bills, all in one place.",
+  description: "A digital wallet for local currency and crypto. Hold, convert and move money across borders, all in one place.",
   openGraph: {
     title: "CreoHold - Hold value, move freely.",
-    description: "A digital wallet for Nigeria. Hold naira, send and receive crypto, convert currencies and pay bills, all in one place.",
+    description: "A digital wallet for local currency and crypto. Hold, convert and move money across borders, all in one place.",
     url: "https://creohold.com",
     siteName: "CreoHold",
     type: "website",
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "CreoHold - Hold value, move freely.",
-    description: "A digital wallet for Nigeria. Hold naira, send and receive crypto, convert currencies and pay bills, all in one place.",
+    description: "A digital wallet for local currency and crypto. Hold, convert and move money across borders, all in one place.",
   },
 };
 
@@ -35,11 +36,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={inter.variable}>
       <body className="font-sans antialiased">
         <a href="#main" className="skip-link">Skip to main content</a>
-        <QueryProvider>
-          <NavBar />
-          <main id="main">{children}</main>
-          <Footer />
-        </QueryProvider>
+        <SmoothScroll>
+          <QueryProvider>
+            <NavBar />
+            <main id="main">{children}</main>
+            <Footer />
+          </QueryProvider>
+        </SmoothScroll>
       </body>
     </html>
   );

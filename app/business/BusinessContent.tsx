@@ -1,5 +1,6 @@
 "use client";
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import ComingSoonBadge from "@/components/ui/ComingSoonBadge";
 import BookADemo from "@/components/business/BookADemo";
@@ -26,7 +27,7 @@ const TEAM_MEMBERS = [
 
 function PayoutMockup() {
   return (
-    <div className="bg-white border border-grey-mid rounded-2xl overflow-hidden" style={{ boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
+    <div className="bg-white border-[0.2] border-grey-mid rounded-2xl overflow-hidden" style={{ boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
       <div className="px-5 py-3.5 border-b border-grey-mid bg-grey-light flex justify-between items-center">
         <span className="text-sm font-semibold text-navy">Bulk payout · 4 recipients</span>
         <span className="bg-navy text-white text-xs px-3 py-1 rounded-lg font-medium">Review</span>
@@ -126,7 +127,7 @@ function ApiMockup() {
         <span className="ml-auto text-xs text-white/25 font-mono">creohold-api</span>
       </div>
       <div className="px-5 py-5 font-mono text-xs space-y-1 leading-relaxed">
-        <p><span className="text-white/30">// Live API key</span></p>
+        <p><span className="text-white/30">{`// Live API key`}</span></p>
         <p><span className="text-green-400">const </span><span className="text-white/80">apiKey</span><span className="text-white/40"> = </span><span className="text-orange-300">&quot;creo_live_••••••••••••7f2a&quot;</span></p>
         <p className="mt-3"><span className="text-green-400">const </span><span className="text-white/80">response</span><span className="text-white/40"> = await </span><span className="text-blue-300">fetch</span><span className="text-white/40">(</span></p>
         <p><span className="text-orange-300">  &quot;https://api.creohold.com/v1/rates&quot;</span><span className="text-white/40">,</span></p>
@@ -136,6 +137,137 @@ function ApiMockup() {
         <p><span className="text-white/40">)</span></p>
         <p className="mt-3 text-green-400/70"><span className="text-white/30">{"// "}</span>{"{ BTC: 158432500, ETH: 7241000 }"}</p>
       </div>
+    </div>
+  );
+}
+
+const BIZ_ICONS = [
+  <svg key="wallet" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><rect x="2" y="6" width="18" height="13" rx="2.5" stroke="#00D285" strokeWidth="1.5"/><path d="M2 10h18M6 6V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" stroke="#00D285" strokeWidth="1.5" strokeLinecap="round"/><circle cx="15.5" cy="14.5" r="1.5" fill="#00D285"/></svg>,
+  <svg key="crypto" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M11 3l2 3.5h4.5l-3 3 1.5 4.5L11 12l-5 2 1.5-4.5-3-3H9L11 3Z" stroke="#00D285" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><path d="M11 15v4M9 18h4" stroke="#00D285" strokeWidth="1.5" strokeLinecap="round"/></svg>,
+  <svg key="convert" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M3 7h13M13 3l4 4-4 4" stroke="#00D285" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><path d="M19 15H6M9 11l-4 4 4 4" stroke="#00D285" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>,
+  <svg key="bills" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M13 2L8 11h5l-4 9" stroke="#00D285" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>,
+  <svg key="alerts" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M11 3a7 7 0 0 1 7 7v3l2 2v1H3v-1l2-2v-3a7 7 0 0 1 7-7Z" stroke="#00D285" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><path d="M9 18a2 2 0 0 0 4 0" stroke="#00D285" strokeWidth="1.5"/></svg>,
+];
+
+const BIZ_VISUALS = [
+  /* 1 - Naira wallet balance card */
+  <div key="v1" className="w-full max-w-sm rounded-2xl overflow-hidden border border-grey-mid" style={{ boxShadow: "0 16px 48px rgba(3,27,44,0.12)" }}>
+    <div className="bg-navy px-6 py-5">
+      <p className="text-xs text-white/40 mb-1">Company balance</p>
+      <p className="text-3xl font-bold text-white tabular-nums">₦2,840,000</p>
+      <p className="text-xs text-green-brand mt-1.5">+₦1,500,000 this month</p>
+    </div>
+    <div className="bg-white px-6 py-4 space-y-3">
+      {[{l:"Last deposit",v:"₦500,000",t:"GTBank · 2 hrs ago"},{l:"Team spend",v:"₦94,500",t:"This week"},{l:"Members",v:"12 active",t:"3 Finance, 1 Admin"}].map(r=>(
+        <div key={r.l} className="flex justify-between items-center py-2 border-b border-grey-mid last:border-0">
+          <div><p className="text-xs font-semibold text-navy">{r.l}</p><p className="text-[10px] text-grey-text">{r.t}</p></div>
+          <span className="text-xs font-semibold text-navy tabular-nums">{r.v}</span>
+        </div>
+      ))}
+    </div>
+  </div>,
+  /* 2 - Crypto holdings */
+  <div key="v2" className="w-full max-w-sm rounded-2xl bg-navy border border-white/8 overflow-hidden" style={{ boxShadow: "0 16px 48px rgba(3,27,44,0.3)" }}>
+    <div className="px-6 py-5 border-b border-white/8">
+      <p className="text-xs text-white/40 mb-1">Crypto holdings</p>
+      <p className="text-3xl font-bold text-white tabular-nums">$18,420</p>
+      <p className="text-xs text-green-brand mt-1.5">+2.4% last 24h</p>
+    </div>
+    <div className="px-6 py-4 space-y-3">
+      {[{s:"BTC",v:"0.1842 BTC",usd:"$15,840",c:"#F7931A"},{s:"ETH",v:"1.52 ETH",usd:"$1,980",c:"#627EEA"},{s:"USDT",v:"600 USDT",usd:"$600",c:"#26A17B"}].map(c=>(
+        <div key={c.s} className="flex justify-between items-center py-1.5">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0" style={{background:c.c}}>{c.s[0]}</div>
+            <div><p className="text-xs font-semibold text-white">{c.s}</p><p className="text-[10px] text-white/35">{c.v}</p></div>
+          </div>
+          <span className="text-xs font-semibold text-white/70 tabular-nums">{c.usd}</span>
+        </div>
+      ))}
+    </div>
+  </div>,
+  /* 3 - Convert */
+  <div key="v3" className="w-full max-w-sm rounded-2xl bg-white border border-grey-mid overflow-hidden" style={{ boxShadow: "0 16px 48px rgba(3,27,44,0.1)" }}>
+    <div className="px-6 py-5 border-b border-grey-mid">
+      <p className="text-xs font-semibold text-grey-text uppercase tracking-widest mb-3">Convert</p>
+      <div className="space-y-2">
+        <div className="bg-grey-light border border-grey-mid rounded-xl px-4 py-3 flex justify-between items-center">
+          <span className="text-xs font-semibold text-navy bg-grey-mid px-2 py-0.5 rounded-lg">NGN</span>
+          <span className="text-lg font-bold text-navy tabular-nums">₦500,000</span>
+        </div>
+        <div className="flex justify-center"><div className="w-8 h-8 rounded-full border border-grey-mid bg-white flex items-center justify-center"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M2 7l4 4 4-4" stroke="#031B2C" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/></svg></div></div>
+        <div className="bg-grey-light border border-grey-mid rounded-xl px-4 py-3 flex justify-between items-center">
+          <span className="text-xs font-semibold text-orange-500 bg-orange-50 px-2 py-0.5 rounded-lg">BTC</span>
+          <span className="text-lg font-bold text-navy tabular-nums">0.00580</span>
+        </div>
+      </div>
+    </div>
+    <div className="px-6 py-3 flex justify-between items-center">
+      <p className="text-xs text-grey-text">Rate locked for <span className="font-semibold text-navy">28s</span></p>
+      <span className="bg-green-brand text-navy text-xs font-bold px-4 py-1.5 rounded-lg">Convert</span>
+    </div>
+  </div>,
+  /* 4 - Bills */
+  <div key="v4" className="w-full max-w-sm rounded-2xl bg-white border border-grey-mid overflow-hidden" style={{ boxShadow: "0 16px 48px rgba(3,27,44,0.1)" }}>
+    <div className="px-6 py-5 border-b border-grey-mid">
+      <p className="text-xs font-semibold text-grey-text uppercase tracking-widest mb-3">Pay bills</p>
+      <div className="grid grid-cols-2 gap-2">
+        {[{e:"⚡",l:"Electricity"},{e:"🌐",l:"Data"},{e:"📱",l:"Airtime"},{e:"📺",l:"TV"}].map(b=>(
+          <div key={b.l} className="bg-grey-light border border-grey-mid rounded-xl p-3 text-center">
+            <div className="text-xl mb-1">{b.e}</div>
+            <p className="text-xs text-navy font-medium">{b.l}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div className="px-6 py-3">
+      <p className="text-[10px] text-grey-text uppercase tracking-widest mb-2">Last payment</p>
+      <div className="flex justify-between items-center"><p className="text-xs font-semibold text-navy">EKEDC - Prepaid</p><span className="text-xs text-green-deep font-semibold">₦45,000</span></div>
+      <p className="text-[10px] text-grey-text mt-0.5">Yesterday at 3:14 PM</p>
+    </div>
+  </div>,
+  /* 5 - Transaction alerts */
+  <div key="v5" className="w-full max-w-sm rounded-2xl bg-navy border border-white/8 overflow-hidden" style={{ boxShadow: "0 16px 48px rgba(3,27,44,0.3)" }}>
+    <div className="px-6 py-5 border-b border-white/8">
+      <p className="text-xs text-white/40 mb-3">Recent alerts</p>
+      <div className="space-y-3">
+        {[
+          {icon:"↓",c:"#00D285",bg:"rgba(0,210,133,0.12)",t:"₦500,000 received",s:"From GTBank · 2 min ago"},
+          {icon:"↑",c:"#EF4444",bg:"rgba(239,68,68,0.1)",t:"₦250,000 sent",s:"Adaeze approved · 1 hr ago"},
+          {icon:"⚡",c:"#F7931A",bg:"rgba(247,147,26,0.1)",t:"Bill paid - EKEDC",s:"₦45,000 · Yesterday"},
+        ].map(a=>(
+          <div key={a.t} className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-full flex items-center justify-center text-sm shrink-0" style={{background:a.bg,color:a.c}}>{a.icon}</div>
+            <div><p className="text-xs font-semibold text-white">{a.t}</p><p className="text-[10px] text-white/35">{a.s}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div className="px-6 py-3">
+      <p className="text-[10px] text-white/35">Notifications sent to 3 team members</p>
+    </div>
+  </div>,
+];
+
+function BizCard({
+  index, total, bg, children,
+}: {
+  index: number; total: number; bg: string; children: React.ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const scale   = useTransform(scrollYProgress, [0.5, 1], index < total - 1 ? [1, 0.94] : [1, 1]);
+  const opacity = useTransform(scrollYProgress, [0.5, 1], index < total - 1 ? [1, 0.6]  : [1, 1]);
+
+  return (
+    <div ref={ref} className="h-screen flex items-center px-4 md:px-8"
+      style={{ position: "sticky", top: `${72 + index * 16}px`, zIndex: index + 1 }}>
+      <motion.div
+        className="w-full rounded-3xl px-8 py-14 lg:px-12"
+        style={{ background: bg, scale, opacity, transformOrigin: "top center",
+          boxShadow: "0 24px 80px rgba(3,27,44,0.1), 0 0 0 1px rgba(3,27,44,0.06)" }}
+      >
+        {children}
+      </motion.div>
     </div>
   );
 }
@@ -225,63 +357,51 @@ export default function BusinessContent() {
         </div>
       </section>
 
-      {/* ── LIVE FEATURES ──────────────────────────────────────────── */}
-      <section className="py-16" style={{ background: "#FFFFFF" }}>
-        <div className="max-w-7xl mx-auto px-5 lg:px-8">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            variants={{ visible: { transition: { staggerChildren: 0.07 } } }}
-          >
-            <motion.p variants={fadeUp} className="text-xs font-semibold text-green-deep uppercase tracking-widest mb-2">Available now</motion.p>
-            <motion.h2 variants={fadeUp} className="text-3xl font-bold text-navy tracking-tight mb-8">
-              What your business can do today.
-            </motion.h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {LIVE_FEATURES.map(f => (
-                <motion.div
-                  key={f.label}
-                  variants={fadeUp}
-                  className="rounded-2xl p-5 border border-grey-mid bg-white"
-                  style={{ boxShadow: "0 4px 24px rgba(0,0,0,0.08)" }}
-                >
-                  <p className="text-sm font-semibold text-navy mb-2">{f.label}</p>
-                  <p className="text-xs text-grey-text leading-relaxed">{f.desc}</p>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
+      {/* ── LIVE FEATURES (stacking cards) ────────────────────────── */}
+      <section style={{ background: "#FFFFFF" }}>
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 pt-16 pb-8">
+          <p className="text-xs font-semibold text-green-deep uppercase tracking-widest mb-2">Available now</p>
+          <h2 className="text-3xl font-bold text-navy tracking-tight">
+            What your business can do today.
+          </h2>
+        </div>
+        <div style={{ height: `${LIVE_FEATURES.length * 100}vh` }}>
+          {LIVE_FEATURES.map((f, i) => (
+            <BizCard key={f.label} index={i} total={LIVE_FEATURES.length} bg={i % 2 === 0 ? "#FFFFFF" : "#F7F9FC"}>
+              <div className="grid lg:grid-cols-2 gap-12 items-center">
+                {/* Text */}
+                <div>
+                  <div className="w-12 h-12 rounded-2xl bg-green-brand/10 border border-green-brand/20 flex items-center justify-center mb-6">
+                    {BIZ_ICONS[i]}
+                  </div>
+                  <p className="text-xs font-semibold text-green-deep uppercase tracking-widest mb-3">0{i + 1}</p>
+                  <h3 className="text-3xl font-bold text-navy tracking-tight mb-4">{f.label}</h3>
+                  <p className="text-grey-text text-base leading-relaxed max-w-sm">{f.desc}</p>
+                </div>
+                {/* Visual */}
+                <div className="hidden lg:flex items-center justify-center">
+                  {BIZ_VISUALS[i]}
+                </div>
+              </div>
+            </BizCard>
+          ))}
         </div>
       </section>
 
       {/* ── BULK PAYOUTS ───────────────────────────────────────────── */}
       <section className="py-16" style={{ background: "#F7F9FC" }}>
         <div className="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
-          >
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={{ visible: { transition: { staggerChildren: 0.08 } } }}>
             <motion.div variants={fadeUp} className="flex items-center gap-3 mb-4">
               <p className="text-xs font-semibold text-green-deep uppercase tracking-widest">Bulk payouts</p>
               <ComingSoonBadge />
             </motion.div>
-            <motion.h2 variants={fadeUp} className="text-3xl font-bold text-navy tracking-tight mb-5">
-              Pay many recipients at once.
-            </motion.h2>
+            <motion.h2 variants={fadeUp} className="text-3xl font-bold text-navy tracking-tight mb-5">Pay many recipients at once.</motion.h2>
             <motion.p variants={fadeUp} className="text-grey-text leading-relaxed">
               Upload your recipients list, review each row for errors, and submit the whole batch for a single approval. The fee is shown before you commit.
             </motion.p>
           </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.55, ease: EASE }}
-          >
+          <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.55, ease: EASE }}>
             <PayoutMockup />
           </motion.div>
         </div>
@@ -290,34 +410,24 @@ export default function BusinessContent() {
       {/* ── APPROVALS + TEAM ───────────────────────────────────────── */}
       <section className="py-16" style={{ background: "#FFFFFF" }}>
         <div className="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
-          {/* Text — LEFT */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
-          >
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={{ visible: { transition: { staggerChildren: 0.08 } } }}>
             <motion.div variants={fadeUp} className="flex items-center gap-3 mb-4">
               <p className="text-xs font-semibold text-green-deep uppercase tracking-widest">Team and approvals</p>
               <ComingSoonBadge />
             </motion.div>
-            <motion.h2 variants={fadeUp} className="text-3xl font-bold text-navy tracking-tight mb-5">
-              Control who can move money.
-            </motion.h2>
+            <motion.h2 variants={fadeUp} className="text-3xl font-bold text-navy tracking-tight mb-5">Control who can move money.</motion.h2>
             <motion.p variants={fadeUp} className="text-grey-text leading-relaxed mb-6">
-              Assign admin, finance, and viewer roles to team members. Every outgoing payment requires approval from an authorised person before it goes through.
+              Assign admin, finance, and viewer roles. Every outgoing payment requires approval from an authorised person before it goes through.
             </motion.p>
             <motion.div variants={fadeUp} className="space-y-3">
               {[
                 { label: "Maker-checker flow", desc: "One team member initiates, another approves." },
                 { label: "Role-based access",  desc: "Viewers see balances. Finance approves. Admins manage everything." },
-                { label: "Full audit trail",    desc: "Every action is logged with a timestamp and actor." },
+                { label: "Full audit trail",   desc: "Every action is logged with a timestamp and actor." },
               ].map(item => (
                 <div key={item.label} className="flex gap-3">
                   <div className="mt-1 w-4 h-4 rounded-full bg-green-brand/15 border border-green-brand/25 flex items-center justify-center shrink-0">
-                    <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
-                      <path d="M1.5 4l1.5 1.5L6.5 2" stroke="#00D285" strokeWidth="1.2" strokeLinecap="round"/>
-                    </svg>
+                    <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4l1.5 1.5L6.5 2" stroke="#00D285" strokeWidth="1.2" strokeLinecap="round"/></svg>
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-navy">{item.label}</p>
@@ -327,27 +437,13 @@ export default function BusinessContent() {
               ))}
             </motion.div>
           </motion.div>
-
-          {/* Photo + floating approvals badge — RIGHT */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.7, ease: EASE }}
-            className="flex justify-center lg:justify-end"
-          >
+          <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.7, ease: EASE }} className="flex justify-center lg:justify-end">
             <div className="relative w-full" style={{ maxWidth: 420 }}>
               <div className="relative overflow-hidden rounded-3xl" style={{ height: 480 }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/photos/business-approvals.jpg"
-                  alt=""
-                  aria-hidden="true"
-                  className="w-full h-full object-cover object-center"
-                />
+                <img src="/photos/business-approvals.jpg" alt="" aria-hidden="true" className="w-full h-full object-cover object-center" />
                 <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(3,27,44,0.72) 0%, transparent 50%)" }} />
               </div>
-              {/* Floating approvals card at bottom */}
               <div className="absolute bottom-5 left-5 right-5 z-10 bg-white/95 backdrop-blur-sm border border-grey-mid rounded-2xl p-4 shadow-xl">
                 <div className="flex justify-between items-center mb-3">
                   <p className="text-sm font-semibold text-navy">Pending approvals</p>
@@ -367,7 +463,6 @@ export default function BusinessContent() {
                   </div>
                 ))}
               </div>
-              {/* Top badge */}
               <div className="absolute top-5 right-5 z-10 bg-navy/90 backdrop-blur-sm border border-white/15 rounded-xl px-3 py-2">
                 <p className="text-[9px] font-semibold text-green-brand mb-0.5">Role assigned</p>
                 <p className="text-[10px] text-white/65">Finance · can approve up to ₦500k</p>
@@ -380,27 +475,13 @@ export default function BusinessContent() {
       {/* ── COLLECT PAYMENTS ───────────────────────────────────────── */}
       <section className="py-16" style={{ background: "#F7F9FC" }}>
         <div className="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
-
-          {/* Photo + floating collect card — LEFT */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.7, ease: EASE }}
-            className="flex justify-center"
-          >
+          <motion.div initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.7, ease: EASE }} className="flex justify-center">
             <div className="relative w-full" style={{ maxWidth: 420 }}>
               <div className="relative overflow-hidden rounded-3xl" style={{ height: 480 }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/photos/business-collect.jpg"
-                  alt=""
-                  aria-hidden="true"
-                  className="w-full h-full object-cover object-center"
-                />
+                <img src="/photos/business-collect.jpg" alt="" aria-hidden="true" className="w-full h-full object-cover object-center" />
                 <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(3,27,44,0.72) 0%, transparent 50%)" }} />
               </div>
-              {/* Floating payment link card at bottom */}
               <div className="absolute bottom-5 left-5 right-5 z-10 bg-white/95 backdrop-blur-sm border border-grey-mid rounded-2xl p-4 shadow-xl">
                 <div className="flex justify-between items-start mb-3">
                   <div>
@@ -415,42 +496,30 @@ export default function BusinessContent() {
                   <span className="bg-navy text-white text-[10px] px-2.5 py-1 rounded-lg font-medium shrink-0">Copy</span>
                 </div>
               </div>
-              {/* Top badge */}
               <div className="absolute top-5 left-5 z-10 bg-navy/90 backdrop-blur-sm border border-white/15 rounded-xl px-3 py-2">
                 <p className="text-[9px] font-semibold text-green-brand mb-0.5">Payment received</p>
                 <p className="text-[10px] text-white/65">₦350,000 · Soft Themes Ltd</p>
               </div>
             </div>
           </motion.div>
-
-          {/* Text — RIGHT */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
-          >
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={{ visible: { transition: { staggerChildren: 0.08 } } }}>
             <motion.div variants={fadeUp} className="flex items-center gap-3 mb-4">
               <p className="text-xs font-semibold text-green-deep uppercase tracking-widest">Collect payments</p>
               <ComingSoonBadge />
             </motion.div>
-            <motion.h2 variants={fadeUp} className="text-3xl font-bold text-navy tracking-tight mb-5">
-              Let customers pay you on the spot.
-            </motion.h2>
+            <motion.h2 variants={fadeUp} className="text-3xl font-bold text-navy tracking-tight mb-5">Let customers pay you on the spot.</motion.h2>
             <motion.p variants={fadeUp} className="text-grey-text leading-relaxed mb-6">
-              Generate a payment link or crypto deposit address for any invoice. Send it to your customer and get notified the moment funds arrive.
+              Generate a payment link or crypto deposit address for any invoice. Get notified the moment funds arrive.
             </motion.p>
             <motion.div variants={fadeUp} className="space-y-3">
               {[
-                { label: "Payment links", desc: "Share via WhatsApp, email or QR code." },
-                { label: "Crypto deposits", desc: "Accept BTC, ETH, USDT and USDC directly." },
-                { label: "Instant notifications", desc: "Know the moment a customer pays." },
+                { label: "Payment links",         desc: "Share via WhatsApp, email or QR code." },
+                { label: "Crypto deposits",        desc: "Accept BTC, ETH, USDT and USDC directly." },
+                { label: "Instant notifications",  desc: "Know the moment a customer pays." },
               ].map(item => (
                 <div key={item.label} className="flex gap-3">
                   <div className="mt-1 w-4 h-4 rounded-full bg-green-brand/15 border border-green-brand/25 flex items-center justify-center shrink-0">
-                    <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
-                      <path d="M1.5 4l1.5 1.5L6.5 2" stroke="#00D285" strokeWidth="1.2" strokeLinecap="round"/>
-                    </svg>
+                    <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4l1.5 1.5L6.5 2" stroke="#00D285" strokeWidth="1.2" strokeLinecap="round"/></svg>
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-navy">{item.label}</p>
@@ -466,29 +535,17 @@ export default function BusinessContent() {
       {/* ── DEVELOPER API ──────────────────────────────────────────── */}
       <section className="py-16" style={{ background: "#FFFFFF" }}>
         <div className="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
-          >
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={{ visible: { transition: { staggerChildren: 0.08 } } }}>
             <motion.div variants={fadeUp} className="flex items-center gap-3 mb-4">
               <p className="text-xs font-semibold text-green-deep uppercase tracking-widest">Developer API</p>
               <ComingSoonBadge />
             </motion.div>
-            <motion.h2 variants={fadeUp} className="text-3xl font-bold text-navy tracking-tight mb-5">
-              Integrate our wallet into your platform.
-            </motion.h2>
+            <motion.h2 variants={fadeUp} className="text-3xl font-bold text-navy tracking-tight mb-5">Integrate our wallet into your platform.</motion.h2>
             <motion.p variants={fadeUp} className="text-grey-text leading-relaxed">
               A REST API for rates, payments, deposit addresses and transaction webhooks. Build on top of CreoHold rather than starting from scratch.
             </motion.p>
           </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.55, ease: EASE }}
-          >
+          <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.55, ease: EASE }}>
             <ApiMockup />
           </motion.div>
         </div>

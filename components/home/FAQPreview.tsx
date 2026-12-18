@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 
 const FAQS = [
-  { q: "Who can open a CreoHold wallet?", a: "Anyone who is 18 or older and resident in Nigeria. A valid government-issued ID is required for verification." },
+  { q: "Who can open a CreoHold wallet?", a: "Anyone who is 18 or older and resident in a supported market. A valid government-issued ID is required for verification." },
   { q: "What cryptocurrencies are supported?", a: "BTC, ETH, USDT (ERC-20 and TRC-20) and USDC. Crypto assets are supported through [CONFIRM PARTNER]." },
   { q: "Can a company open an account?", a: "Yes. Business accounts are available today. The same live features (naira, crypto, convert and bills) are available for companies." },
   { q: "Is the fee shown before I send?", a: "Yes. The network fee is displayed in both crypto and naira before you confirm any send or conversion." },

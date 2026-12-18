@@ -8,17 +8,17 @@
   "data": [
     { "id": "mtn-data",    "name": "MTN Data",    "category": "data", "logoPlaceholder": "MTN",    "requiresCustomerNumber": true, "customerLabel": "Phone number",
       "plans": [
-        { "id": "mtn-1gb",  "label": "1 GB — 30 days",   "amountNGN": 1500 },
-        { "id": "mtn-2gb",  "label": "2 GB — 30 days",   "amountNGN": 2800 },
-        { "id": "mtn-5gb",  "label": "5 GB — 30 days",   "amountNGN": 5500 },
-        { "id": "mtn-10gb", "label": "10 GB — 30 days",  "amountNGN": 10000 }
+        { "id": "mtn-1gb",  "label": "1 GB - 30 days",   "amountNGN": 1500 },
+        { "id": "mtn-2gb",  "label": "2 GB - 30 days",   "amountNGN": 2800 },
+        { "id": "mtn-5gb",  "label": "5 GB - 30 days",   "amountNGN": 5500 },
+        { "id": "mtn-10gb", "label": "10 GB - 30 days",  "amountNGN": 10000 }
       ]
     },
     { "id": "airtel-data", "name": "Airtel Data", "category": "data", "logoPlaceholder": "AIRTEL", "requiresCustomerNumber": true, "customerLabel": "Phone number",
       "plans": [
-        { "id": "airtel-1gb",  "label": "1.5 GB — 30 days", "amountNGN": 1500 },
-        { "id": "airtel-3gb",  "label": "3 GB — 30 days",   "amountNGN": 2500 },
-        { "id": "airtel-6gb",  "label": "6 GB — 30 days",   "amountNGN": 4500 }
+        { "id": "airtel-1gb",  "label": "1.5 GB - 30 days", "amountNGN": 1500 },
+        { "id": "airtel-3gb",  "label": "3 GB - 30 days",   "amountNGN": 2500 },
+        { "id": "airtel-6gb",  "label": "6 GB - 30 days",   "amountNGN": 4500 }
       ]
     }
   ],

@@ -11,7 +11,7 @@ export default function HeroSection() {
       <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 md:py-24 w-full">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
-          {/* Left — copy */}
+          {/* Left - copy */}
           <div>
             <p className="inline-flex items-center gap-2 text-xs font-semibold text-green-brand bg-green-brand/10 border border-green-brand/20 px-3 py-1.5 rounded-full mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-green-brand shrink-0" aria-hidden="true" />
@@ -24,7 +24,7 @@ export default function HeroSection() {
             </h1>
 
             <p className="text-lg text-white/60 max-w-md mb-8 leading-relaxed">
-              A digital wallet that holds your naira and cryptocurrency in one place. Fund it, send crypto, pay bills, without switching apps.
+              A digital wallet that holds your local currency and crypto in one place. Fund it, send, convert and pay bills without switching apps.
             </p>
 
             {/* Cycling tab labels */}
@@ -58,7 +58,7 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Right — wallet mockup */}
+          {/* Right - wallet mockup */}
           <div className="flex justify-center lg:justify-end">
             <div className="relative">
               {/* Glow behind mockup */}

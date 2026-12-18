@@ -1,5 +1,5 @@
 /**
- * Floating orb glows — matches Shift's slp-o1/o2 technique.
+ * Floating orb glows - matches Shift's slp-o1/o2 technique.
  * Absolutely-positioned blurred divs that give radial depth.
  */
 

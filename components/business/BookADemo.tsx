@@ -77,7 +77,7 @@ export default function BookADemo() {
       <div className="relative max-w-7xl mx-auto px-5 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 items-start">
 
-          {/* Left — copy */}
+          {/* Left - copy */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -110,7 +110,7 @@ export default function BookADemo() {
             </ul>
           </motion.div>
 
-          {/* Right — form */}
+          {/* Right - form */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}

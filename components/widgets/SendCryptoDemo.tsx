@@ -98,9 +98,9 @@ export default function SendCryptoDemo({ className = "" }: { className?: string 
             ["Asset",   `${amount} ${asset}`],
             ["Network", nets[networkIdx].label],
             ["To",      address.slice(0,12) + "…" + address.slice(-6)],
-            ["Fee",     fee ? `${fee.feeCrypto} ${asset} (₦${fee.feeNGN.toLocaleString()})` : "—"],
-            ["Total",   fee ? `${fee.totalCrypto} ${asset}` : "—"],
-            ["Est. arrival", fee ? `~${fee.estimatedMinutes} min` : "—"],
+            ["Fee",     fee ? `${fee.feeCrypto} ${asset} (₦${fee.feeNGN.toLocaleString()})` : "-"],
+            ["Total",   fee ? `${fee.totalCrypto} ${asset}` : "-"],
+            ["Est. arrival", fee ? `~${fee.estimatedMinutes} min` : "-"],
           ].map(([k,v]) => (
             <div key={k} className="flex justify-between">
               <span className="text-white/40">{k}</span>
