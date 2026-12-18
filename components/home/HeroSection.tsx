@@ -57,7 +57,7 @@ export default function HeroSection() {
     offset: ["start start", "end start"],
   });
 
-  // Each layer moves at a different rate — creates depth
+  // Each layer moves at a different rate - creates depth
   const photoY    = useTransform(scrollYProgress, [0, 1], [0, -100]); // photo lags behind
   const textY     = useTransform(scrollYProgress, [0, 1], [0,  -55]); // text lifts gently
   const cardY     = useTransform(scrollYProgress, [0, 1], [0,   50]); // card falls away slowly
@@ -69,7 +69,7 @@ export default function HeroSection() {
       className="relative overflow-hidden pt-16 min-h-screen flex items-center bg-white"
       aria-label="Introduction"
     >
-      {/* Subtle green radial — top right */}
+      {/* Subtle green radial - top right */}
       <div
         className="absolute top-0 right-0 w-[700px] h-[700px] rounded-full pointer-events-none"
         style={{ background: "radial-gradient(circle, rgba(0,210,133,0.05) 0%, transparent 70%)" }}
@@ -79,7 +79,7 @@ export default function HeroSection() {
       <div className="relative max-w-7xl mx-auto px-5 lg:px-8 py-16 md:py-24 w-full">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
-          {/* Left: text — scroll transform wrapper + entry animation wrapper */}
+          {/* Left: text - scroll transform wrapper + entry animation wrapper */}
           <motion.div style={{ y: textY }}>
             <motion.div
               initial="hidden"
@@ -91,7 +91,7 @@ export default function HeroSection() {
                 className="inline-flex items-center gap-2 text-xs font-semibold text-green-deep bg-green-brand/8 border border-green-brand/20 px-3 py-1.5 rounded-full mb-6"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-green-brand shrink-0" aria-hidden="true" />
-                Available now in Nigeria
+                Available in select markets
               </motion.div>
 
               <motion.h1
@@ -106,7 +106,7 @@ export default function HeroSection() {
                 variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }}
                 className="text-lg text-grey-text max-w-md mb-8 leading-relaxed"
               >
-                A digital wallet for Nigeria. Hold naira, send and receive crypto, pay bills and convert currencies, all in one place.
+                Hold local currency and crypto in one wallet. Send, convert and pay bills without switching apps.
               </motion.p>
 
               <motion.div
@@ -158,7 +158,7 @@ export default function HeroSection() {
           >
             <div className="relative">
 
-              {/* Photo container — overflow hidden clips the parallax movement */}
+              {/* Photo container - overflow hidden clips the parallax movement */}
               <div
                 className="hidden lg:block relative overflow-hidden rounded-3xl"
                 style={{ width: 340, height: 440 }}
@@ -182,7 +182,7 @@ export default function HeroSection() {
                 />
               </div>
 
-              {/* Wallet card — scroll: drifts down. Entry: fades up */}
+              {/* Wallet card - scroll: drifts down. Entry: fades up */}
               <motion.div
                 className="lg:absolute lg:-bottom-8 lg:-left-20 lg:z-10"
                 style={{ y: cardY }}
@@ -196,7 +196,7 @@ export default function HeroSection() {
                 </motion.div>
               </motion.div>
 
-              {/* BTC badge — scroll: rises fastest. Entry: drops in */}
+              {/* BTC badge - scroll: rises fastest. Entry: drops in */}
               <motion.div
                 className="absolute -top-4 -right-6 z-20 hidden lg:block"
                 style={{ y: badgeY }}
