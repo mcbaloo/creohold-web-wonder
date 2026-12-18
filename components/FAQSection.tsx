@@ -4,7 +4,7 @@ import { useState } from "react";
 const FAQS = [
   {
     q: "Who can open a CreoHold wallet?",
-    a: "Anyone who is 18 or older and resident in Nigeria. You will need a valid government-issued ID to pass identity verification before the wallet becomes active.",
+    a: "Anyone who is 18 or older and resident in a supported market. You will need a valid government-issued ID to pass identity verification before the wallet becomes active.",
   },
   {
     q: "Which cryptocurrencies can I send and receive?",
@@ -12,15 +12,15 @@ const FAQS = [
   },
   {
     q: "How do I fund my naira balance?",
-    a: "Transfer naira from any Nigerian bank account to your wallet account number. The funds appear in your wallet balance immediately once the bank transfer clears.",
+    a: "Transfer naira from any supported bank account to your wallet account number. The funds appear in your wallet balance immediately once the bank transfer clears.",
   },
   {
     q: "What bills can I pay through CreoHold?",
-    a: "Airtime and data for major Nigerian networks, electricity bills for the main DISCOs, and TV subscriptions including DStv, GOtv and StarTimes. Bill payments are powered by Bank78.",
+    a: "Airtime and data for major local networks, electricity bills and TV subscriptions in supported markets. Bill payments are powered by our infrastructure partners.",
   },
   {
     q: "How long does identity verification take?",
-    a: "Usually under a minute. Upload a valid ID and a selfie and we check them against Nigerian KYC requirements. Your wallet is active once verification passes.",
+    a: "Usually under a minute. Upload a valid ID and a selfie and we check them against local identity requirements. Your wallet is active once verification passes.",
   },
   {
     q: "How is my wallet secured?",

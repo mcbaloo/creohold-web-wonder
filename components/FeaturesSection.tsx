@@ -172,9 +172,9 @@ const FEATURES: Feature[] = [
     id: "naira",
     label: "Hold naira",
     heading: "Your naira, your bank account.",
-    body: "Fund your wallet from any Nigerian bank account and withdraw back to it whenever you need. Your naira balance is yours to move at any time.",
+    body: "Fund your wallet from any supported bank account and withdraw back to it whenever you need. Your naira balance is yours to move at any time.",
     bullets: [
-      "Fund from any Nigerian bank",
+      "Fund from any supported bank",
       "Withdraw on demand",
       "Real-time balance updates",
     ],

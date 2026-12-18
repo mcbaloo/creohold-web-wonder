@@ -16,7 +16,7 @@ const STEPS = [
   {
     key: "review",
     label: "In review",
-    desc: "We check your identity against Nigerian regulations.",
+    desc: "We verify your identity against local regulations.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <circle cx="10" cy="10" r="7" stroke="currentColor" strokeWidth="1.5"/>
@@ -93,7 +93,7 @@ export default function VerificationStepper() {
               Your wallet is active once your identity is confirmed.
             </h2>
             <p className="text-white/60 leading-relaxed">
-              Nigerian regulations require identity checks before a wallet can send or receive funds. The process takes under a minute and is required only once.
+              Local regulations require identity checks before a wallet can send or receive funds. The process takes under a minute and is required only once.
             </p>
           </div>
 
