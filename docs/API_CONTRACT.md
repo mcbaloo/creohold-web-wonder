@@ -1,4 +1,4 @@
-# API Contract — Mock Endpoints
+# API Contract - Mock Endpoints
 
 All endpoints in `lib/api/mock.ts`. Switch to live implementations via `NEXT_PUBLIC_API_MODE=live`.
 
