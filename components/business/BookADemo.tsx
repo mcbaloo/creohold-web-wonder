@@ -263,7 +263,7 @@ export default function BookADemo() {
                     <button
                       type="submit"
                       disabled={state === "loading"}
-                      className="w-full py-3.5 text-sm font-semibold text-[#0a0a0a] bg-green-brand hover:bg-green-muted rounded-xl transition-all duration-200 shadow-lg shadow-green-brand/20 hover:shadow-[0_4px_20px_rgba(0,210,133,0.4)] disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                      className="w-full py-3.5 text-sm font-semibold text-[#0a0a0a] bg-green-brand hover:bg-green-muted rounded-full transition-all duration-200 shadow-lg shadow-green-brand/20 hover:shadow-[0_4px_20px_rgba(0,210,133,0.4)] disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 btn-lift"
                     >
                       {state === "loading" ? (
                         <>

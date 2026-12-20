@@ -299,14 +299,14 @@ export default function BusinessContent() {
             <motion.div variants={fadeUp} className="flex flex-wrap gap-3">
               <a
                 href="https://app.creohold.com/auth/signup"
-                className="inline-flex items-center gap-2 bg-green-brand hover:bg-green-muted text-[#0a0a0a] font-semibold px-6 py-3.5 rounded-xl transition-colors text-sm"
+                className="inline-flex items-center gap-2 bg-green-brand hover:bg-green-muted text-[#0a0a0a] font-semibold px-6 py-3.5 rounded-full transition-colors text-sm btn-lift"
               >
                 Open a business account
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                   <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
                 </svg>
               </a>
-              <Link href="#book-demo" className="inline-flex items-center gap-2 border border-white/15 hover:border-white/30 text-white/70 hover:text-white font-medium px-6 py-3.5 rounded-xl transition-colors text-sm">
+              <Link href="#book-demo" className="inline-flex items-center gap-2 border border-white/15 hover:border-white/30 text-white/70 hover:text-white font-medium px-6 py-3.5 rounded-full transition-colors text-sm btn-lift">
                 Book a demo
               </Link>
             </motion.div>
@@ -371,7 +371,7 @@ export default function BusinessContent() {
               <div className="grid lg:grid-cols-2 gap-12 items-center">
                 {/* Text */}
                 <div>
-                  <div className="w-12 h-12 rounded-2xl bg-green-brand/10 border border-green-brand/20 flex items-center justify-center mb-6">
+                  <div className="w-12 h-12 rounded-2xl bg-green-brand/10 border border-green-brand/20 flex items-center justify-center mb-6 icon-pop">
                     {BIZ_ICONS[i]}
                   </div>
                   <p className="text-xs font-semibold text-green-deep uppercase tracking-widest mb-3">0{i + 1}</p>
