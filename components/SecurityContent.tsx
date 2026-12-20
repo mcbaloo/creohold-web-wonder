@@ -211,7 +211,7 @@ export default function SecurityContent() {
       </section>
 
       {/* Security items grid */}
-      <section className="bg-[#F7F9FC] py-16 md:py-20">
+      <section className="py-16 md:py-20" style={{ background: "var(--color-cream)" }}>
         <div className="max-w-7xl mx-auto px-5 lg:px-8">
           <ScrollReveal>
             <h2 className="text-2xl font-bold text-navy mb-2">How we keep you safe</h2>
@@ -222,10 +222,10 @@ export default function SecurityContent() {
             {SEC_ITEMS.map((item, i) => (
               <ScrollReveal key={item.heading} delay={i * 0.08}>
                 <div
-                  className="bg-white border border-grey-mid rounded-2xl p-6 h-full"
+                  className="bg-white border border-grey-mid rounded-2xl p-6 h-full card-lift"
                   style={{ boxShadow: "0 4px 24px rgba(0,0,0,0.06)" }}
                 >
-                  <div className="w-12 h-12 rounded-xl bg-green-brand/10 text-green-deep flex items-center justify-center mb-4">
+                  <div className="w-12 h-12 rounded-xl bg-green-brand/10 text-green-deep flex items-center justify-center mb-4 icon-pop">
                     <item.Icon />
                   </div>
                   <h3 className="text-base font-semibold text-navy mb-2">{item.heading}</h3>

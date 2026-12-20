@@ -115,7 +115,7 @@ export default function HeroSection() {
               >
                 <a
                   href="https://app.creohold.com/auth/signup"
-                  className="inline-flex items-center gap-2 bg-green-brand hover:bg-green-muted text-navy font-semibold px-6 py-3.5 rounded-xl transition-colors text-sm"
+                  className="inline-flex items-center gap-2 bg-green-brand hover:bg-green-muted text-navy font-semibold px-6 py-3.5 rounded-full transition-colors text-sm btn-lift"
                 >
                   Open your wallet
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -124,7 +124,7 @@ export default function HeroSection() {
                 </a>
                 <a
                   href="https://app.creohold.com/auth/signin"
-                  className="inline-flex items-center gap-2 border border-grey-mid hover:border-navy/40 text-navy font-medium px-6 py-3.5 rounded-xl transition-colors text-sm"
+                  className="inline-flex items-center gap-2 border border-grey-mid hover:border-navy/40 text-navy font-medium px-6 py-3.5 rounded-full transition-colors text-sm btn-lift"
                 >
                   Sign in
                 </a>

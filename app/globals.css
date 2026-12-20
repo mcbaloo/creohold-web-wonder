@@ -10,8 +10,10 @@
   --color-grey-light:  #F5F7FA;
   --color-grey-mid:    #E0E8EF;
   --color-grey-text:   #4A6070;
+  --color-cream:       #FAF8F5;
 
-  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-sans:    var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-heading), var(--font-sans), system-ui, -apple-system, sans-serif;
 
   --radius-sm:  0.5rem;
   --radius-md:  0.75rem;
@@ -49,6 +51,39 @@ body {
 img, svg, video { display: block; max-width: 100%; }
 ul, ol { list-style: none; margin: 0; padding: 0; }
 address { font-style: normal; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* tabular-nums for prices, balances, rates, stats */
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ── Hover animations ──────────────────── */
+.btn-lift {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.btn-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 210, 133, 0.28);
+}
+.btn-lift:active { transform: translateY(0); }
+
+.card-lift {
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(5, 35, 56, 0.1);
+}
+
+.icon-pop {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.icon-pop:hover { transform: scale(1.18); }
 
 /* ── Skip link ─────────────────────────── */
 .skip-link {

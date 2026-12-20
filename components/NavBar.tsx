@@ -239,7 +239,7 @@ export default function NavBar() {
             </a>
             <a
               href="https://app.creohold.com/auth/signup"
-              className="bg-green-brand hover:bg-green-muted text-navy font-semibold px-4 py-2 rounded-lg transition-all duration-200 text-sm"
+              className="bg-green-brand hover:bg-green-muted text-navy font-semibold px-4 py-2 rounded-full transition-all duration-200 text-sm btn-lift"
             >
               {isBusinessContext ? "Open a business account" : "Get started"}
             </a>
@@ -336,11 +336,11 @@ export default function NavBar() {
 
             <div className="pt-5 flex flex-col gap-3">
               <a href="https://app.creohold.com/auth/signin"
-                className={`text-center py-3 border rounded-lg text-sm font-medium ${isBusinessContext ? "border-white/[0.12] text-white/70" : "border-grey-mid text-navy/70"}`}>
+                className={`text-center py-3 border rounded-full text-sm font-medium ${isBusinessContext ? "border-white/[0.12] text-white/70" : "border-grey-mid text-navy/70"}`}>
                 Sign in
               </a>
               <a href="https://app.creohold.com/auth/signup"
-                className="text-center py-3 bg-green-brand text-navy font-semibold rounded-lg text-sm">
+                className="text-center py-3 bg-green-brand text-navy font-semibold rounded-full text-sm btn-lift">
                 {isBusinessContext ? "Open a business account" : "Get started"}
               </a>
             </div>

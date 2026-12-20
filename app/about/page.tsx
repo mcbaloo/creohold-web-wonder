@@ -75,7 +75,7 @@ export default function AboutPage() {
             </p>
             <a
               href="https://app.creohold.com/auth/signup"
-              className="inline-flex items-center gap-2 bg-navy text-white font-semibold px-6 py-3 rounded-xl text-sm hover:bg-navy/90 transition-colors"
+              className="inline-flex items-center gap-2 bg-navy text-white font-semibold px-6 py-3 rounded-full text-sm hover:bg-navy/90 transition-colors btn-lift"
             >
               Get started
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -139,13 +139,13 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="py-16 md:py-20 bg-[#F7F9FC]">
+      <section className="py-16 md:py-20" style={{ background: "var(--color-cream)" }}>
         <div className="max-w-7xl mx-auto px-5 lg:px-8">
           <p className="text-xs font-semibold text-green-deep uppercase tracking-widest mb-3">How we operate</p>
           <h2 className="text-2xl sm:text-3xl font-bold text-navy mb-10">Our values</h2>
           <div className="grid md:grid-cols-3 gap-6">
             {VALUES.map((v, i) => (
-              <div key={v.heading} className="bg-white rounded-2xl p-6" style={{ boxShadow: "0 4px 24px rgba(0,0,0,0.06)" }}>
+              <div key={v.heading} className="bg-white rounded-2xl p-6 card-lift" style={{ boxShadow: "0 4px 24px rgba(0,0,0,0.06)" }}>
                 <div className="w-8 h-8 rounded-lg bg-navy text-white flex items-center justify-center text-sm font-bold mb-4">
                   {String(i + 1).padStart(2, "0")}
                 </div>

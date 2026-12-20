@@ -102,7 +102,7 @@ export default function ConvertPageContent() {
           <p className="text-white/50 mb-8">Open a wallet to get the actual locked rate and complete your conversion.</p>
           <a
             href="https://app.creohold.com/auth/signup"
-            className="inline-flex items-center gap-2 bg-green-brand hover:bg-green-muted text-navy font-semibold px-6 py-3 rounded-xl text-sm transition-colors"
+            className="inline-flex items-center gap-2 bg-green-brand hover:bg-green-muted text-navy font-semibold px-6 py-3 rounded-full text-sm transition-colors btn-lift"
           >
             Open your wallet
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
