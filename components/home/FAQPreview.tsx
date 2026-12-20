@@ -31,7 +31,7 @@ function Item({ q, a }: { q: string; a: string }) {
 
 export default function FAQPreview() {
   return (
-    <section className="py-16 md:py-24" style={{ background: "#F7F9FC" }} aria-label="FAQ preview">
+    <section className="py-16 md:py-24" style={{ background: "var(--color-cream)" }} aria-label="FAQ preview">
       <div className="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-3 gap-12">
         <div>
           <p className="text-xs font-semibold text-green-deep uppercase tracking-widest mb-3">FAQ</p>

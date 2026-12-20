@@ -38,7 +38,7 @@ export default function CTABand() {
         >
           <a
             href="https://app.creohold.com/auth/signup"
-            className="inline-flex items-center gap-2 bg-green-brand hover:bg-green-muted text-navy font-semibold px-8 py-4 rounded-xl transition-colors text-sm"
+            className="inline-flex items-center gap-2 bg-green-brand hover:bg-green-muted text-navy font-semibold px-8 py-4 rounded-full transition-colors text-sm btn-lift"
           >
             Open your wallet
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -47,7 +47,7 @@ export default function CTABand() {
           </a>
           <a
             href="https://app.creohold.com/auth/signup"
-            className="inline-flex items-center gap-2 border border-white/15 hover:border-white/30 text-white/70 hover:text-white font-medium px-8 py-4 rounded-xl transition-colors text-sm"
+            className="inline-flex items-center gap-2 border border-white/15 hover:border-white/30 text-white/70 hover:text-white font-medium px-8 py-4 rounded-full transition-colors text-sm btn-lift"
           >
             Open a business account
           </a>

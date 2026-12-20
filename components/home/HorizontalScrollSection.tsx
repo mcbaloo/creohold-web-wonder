@@ -217,7 +217,7 @@ export default function HorizontalScrollSection() {
               <button
                 key={f.label}
                 onClick={() => setActive(i)}
-                className={`w-full text-left rounded-2xl px-5 py-4 transition-all duration-200 ${
+                className={`w-full text-left rounded-2xl px-5 py-4 transition-all duration-200 card-lift ${
                   active === i
                     ? "bg-white border-[0.2] border-grey-mid shadow-xs border-l-4 border-l-green-brand"
                     : "hover:bg-white/60 border border-transparent"
@@ -228,7 +228,7 @@ export default function HorizontalScrollSection() {
                     }`}>
                   {/* Icon circle */}
                   <div
-                    className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 transition-colors duration-200"
+                    className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 transition-colors duration-200 icon-pop"
                     style={{
                       background: active === i ? "#031B2C" : "#E8EEF3",
                       color:      active === i ? "#00D285" : "#4A6070",
